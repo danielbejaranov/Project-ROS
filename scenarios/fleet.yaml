@@ -1,0 +1,32 @@
+# Four real agents in the same F1TENTH simulation. Metres, seconds, radians.
+target_laps: 10
+vehicles:
+  - name: car1
+    start: [0.5, 15.0, -1.5707963267948966]
+    color: [0.1, 0.7, 1.0]
+  - name: car2
+    start: [0.5, 10.0, -1.5707963267948966]
+    color: [1.0, 0.35, 0.1]
+  - name: car3
+    start: [0.5, 5.0, -1.5707963267948966]
+    color: [0.2, 0.85, 0.25]
+  - name: car4
+    start: [0.5, 0.0, -1.5707963267948966]
+    color: [0.8, 0.2, 0.85]
+profiles:
+  free:
+    controller: fast
+    max_speed: 3.5
+    gain: 0.7
+    lateral_accel: 3.0
+    brake_accel: 3.0
+    smooth: 31
+    alpha: 0.6
+  obstacles:
+    controller: obstacles
+    max_speed: 4.0
+    gain: 0.7
+    lateral_accel: 6.0
+    brake_accel: 6.0
+    smooth: 11
+    alpha: 0.8
