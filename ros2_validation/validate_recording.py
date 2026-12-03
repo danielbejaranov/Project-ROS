@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 
 
 VEHICLES = {
@@ -163,10 +164,10 @@ def bag_snapshot(bag):
 
 def require_closed(run):
     """Summary plus finalized metadata/manifest protect against live readers."""
-    summaries = [path for path in (run / 'summary_ros.json', run / 'summary_dynamic.json')
+    summaries = [path for path in (run / 'summary_ros.json', run / 'summary_dynamic.json', run / 'summary_fleet.json')
                  if path.is_file()]
     if len(summaries) != 1:
-        raise ValueError('Expected exactly one finalized summary_ros.json or summary_dynamic.json')
+        raise ValueError('Expected exactly one finalized ROS, dynamic or fleet summary')
     bag = run / 'rosbag'
     if not (bag / 'metadata.yaml').is_file() or not list(bag.glob('*.db3')):
         raise ValueError('Missing closed sqlite3 bag metadata/database; do not audit a live recording')
@@ -185,6 +186,13 @@ def audit(run):
     summary_path, bag = require_closed(run)
     summary = json.loads(summary_path.read_text())
     names = ('ego', 'opp') if summary_path.name == 'summary_dynamic.json' else ('ego',)
+    vehicle_specs = VEHICLES
+    if summary_path.name == 'summary_fleet.json':
+        names = tuple(summary.get('vehicles', {}))
+        if len(names) != 4 or any(not re.fullmatch(r'[a-z][a-z0-9_]*', n) for n in names):
+            raise ValueError('Fleet recording requires four unique vehicle identifiers')
+        vehicle_specs = {n: {'scan': f'/{n}/scan', 'odom': f'/{n}/odom',
+            'drive': f'/{n}/drive', 'base': n+'/base_link', 'laser': n+'/laser'} for n in names}
     stride = summary.get('scan_stride')
     valid_stride = isinstance(stride, int) and not isinstance(stride, bool) and stride >= 1
     received = summary.get('received_messages')
@@ -205,7 +213,7 @@ def audit(run):
     counts = {topic: 0 for topic in types}
     cars = {}
     for name in names:
-        topics = VEHICLES[name]
+        topics = vehicle_specs[name]
         csv_path = run / ('telemetry_ros.csv' if len(names) == 1 else f'telemetry_{name}.csv')
         csv_report, samples = read_csv(csv_path)
         cars[name] = {'topics': topics, 'csv': csv_report, 'csv_samples': samples,
@@ -287,7 +295,7 @@ def audit(run):
     counter_valid = integer_counts(received) and integer_counts(stored)
     checks['stored_never_exceeds_received'] = bool(counter_valid and set(received) == set(stored)
         and all(stored[topic] <= received[topic] for topic in stored))
-    scan_topics = {VEHICLES[name]['scan'] for name in names}
+    scan_topics = {vehicle_specs[name]['scan'] for name in names}
     checks['declared_scan_topics_match_vehicles'] = set(summary.get('scan_topics', [])) == scan_topics
     checks['non_scan_messages_all_received_stored'] = bool(counter_valid
         and set(received) == set(stored)
