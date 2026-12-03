@@ -36,6 +36,7 @@ def audit(run,map_yaml):
     r,c=grid_coordinates(*config['vehicles'][0]['start'][:2],info);track=regions[int(r),int(c)]
     assert track>0,'First start is not free track'
     data=audit_recording(run)
+    data['auditor_sha256']=hashlib.sha256((PROJECT/'ros2_validation/validate_recording.py').read_bytes()).hexdigest()
     cars={};lookup={};counts={};pending={};paired=0;last_pair=None;stopped_since=None
     minimum_separation=math.inf;clock=None;backwards=0;finite=True
     for spec in config['vehicles']:

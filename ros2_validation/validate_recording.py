@@ -109,24 +109,23 @@ def range_counts():
 
 def classify_ranges(message, counts):
     """Count raw sensor returns; never clip, replace or modify the message."""
+    import numpy as np
+    values = np.asarray(message.ranges, dtype=float)
+    valid = np.isfinite(values)
     bounds_valid = finite((message.range_min, message.range_max)) and message.range_min < message.range_max
-    for value in message.ranges:
-        counts['total'] += 1
-        if math.isnan(value):
-            counts['nan_invalid_return'] += 1
-        elif math.isinf(value):
-            key = 'positive_infinity_no_return' if value > 0 else 'negative_infinity_invalid_return'
-            counts[key] += 1
-        elif not bounds_valid:
-            counts['finite_unclassified_invalid_bounds'] += 1
-        elif value < message.range_min:
-            counts['finite_out_of_range'] += 1
-            counts['finite_below_range'] += 1
-        elif value > message.range_max:
-            counts['finite_out_of_range'] += 1
-            counts['finite_above_range'] += 1
-        else:
-            counts['finite_in_range'] += 1
+    counts['total'] += int(values.size)
+    counts['nan_invalid_return'] += int(np.count_nonzero(np.isnan(values)))
+    counts['positive_infinity_no_return'] += int(np.count_nonzero(np.isposinf(values)))
+    counts['negative_infinity_invalid_return'] += int(np.count_nonzero(np.isneginf(values)))
+    if not bounds_valid:
+        counts['finite_unclassified_invalid_bounds'] += int(np.count_nonzero(valid))
+        return
+    below = int(np.count_nonzero(valid & (values < message.range_min)))
+    above = int(np.count_nonzero(valid & (values > message.range_max)))
+    counts['finite_below_range'] += below
+    counts['finite_above_range'] += above
+    counts['finite_out_of_range'] += below + above
+    counts['finite_in_range'] += int(np.count_nonzero(valid)) - below - above
 
 
 def read_csv(path):

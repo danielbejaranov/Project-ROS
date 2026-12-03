@@ -1,7 +1,10 @@
 """Regressions for four-agent command routing, start safety and shared finish."""
 import copy
+import math
 import unittest
+from types import SimpleNamespace
 from scenarios.fleet_common import load_config, validate_config, topics, physics_action, all_finished, fresh_command
+from ros2_validation.validate_recording import range_counts, classify_ranges
 
 
 class FleetTests(unittest.TestCase):
@@ -42,6 +45,18 @@ class FleetTests(unittest.TestCase):
         for name in ('free','obstacles'):
             modified=copy.deepcopy(cfg);modified['profiles'][name]['max_speed']=21.
             with self.assertRaises(ValueError):validate_config(modified)
+
+    def test_large_fleet_scan_audit_preserves_raw_return_classification(self):
+        values=[float('-inf'),float('nan'),float('inf'),-1.,0.,2.,30.,30.1]
+        msg=SimpleNamespace(ranges=values,range_min=0.,range_max=30.)
+        counts=range_counts();classify_ranges(msg,counts)
+        self.assertEqual(counts,{'total':8,'finite_in_range':3,'finite_out_of_range':2,
+            'finite_below_range':1,'finite_above_range':1,'finite_unclassified_invalid_bounds':0,
+            'positive_infinity_no_return':1,'nan_invalid_return':1,'negative_infinity_invalid_return':1})
+        msg.range_max=float('nan');invalid=range_counts();classify_ranges(msg,invalid)
+        self.assertEqual(invalid['finite_unclassified_invalid_bounds'],5)
+        self.assertEqual(invalid['finite_in_range'],0)
+        self.assertTrue(math.isnan(values[1]))
 
 
 if __name__=='__main__':unittest.main()
