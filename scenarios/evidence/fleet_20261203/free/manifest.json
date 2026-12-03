@@ -1,0 +1,572 @@
+{
+  "started_utc": "2026-12-03T23:25:26.175797+00:00",
+  "status": "completed",
+  "agent_count": 4,
+  "mode": "lockstep",
+  "environment": "free",
+  "controller_config": {
+    "target_laps": 10,
+    "vehicles": [
+      {
+        "name": "car1",
+        "start": [
+          0.5,
+          15.0,
+          -1.5707963267948966
+        ],
+        "color": [
+          0.1,
+          0.7,
+          1.0
+        ]
+      },
+      {
+        "name": "car2",
+        "start": [
+          0.5,
+          10.0,
+          -1.5707963267948966
+        ],
+        "color": [
+          1.0,
+          0.35,
+          0.1
+        ]
+      },
+      {
+        "name": "car3",
+        "start": [
+          0.5,
+          5.0,
+          -1.5707963267948966
+        ],
+        "color": [
+          0.2,
+          0.85,
+          0.25
+        ]
+      },
+      {
+        "name": "car4",
+        "start": [
+          0.5,
+          0.0,
+          -1.5707963267948966
+        ],
+        "color": [
+          0.8,
+          0.2,
+          0.85
+        ]
+      }
+    ],
+    "profiles": {
+      "free": {
+        "controller": "fast",
+        "max_speed": 3.5,
+        "gain": 0.7,
+        "lateral_accel": 3.0,
+        "brake_accel": 3.0,
+        "smooth": 31,
+        "alpha": 0.6
+      },
+      "obstacles": {
+        "controller": "obstacles",
+        "max_speed": 4.0,
+        "gain": 0.7,
+        "lateral_accel": 6.0,
+        "brake_accel": 6.0,
+        "smooth": 11,
+        "alpha": 0.8
+      }
+    },
+    "environment": "free"
+  },
+  "map_yaml": "/home/danielbejaranov/Projects/Project-ROS/results/Sakhir_map.yaml",
+  "map_yaml_sha256": "f24f04998becd72e4fa4c8dea7ff2177a9035a691d944804cd0e6278c201cf44",
+  "map_image": "/home/danielbejaranov/Projects/Project-ROS/results/Sakhir_map.png",
+  "map_image_sha256": "f3746a4d48a72ccc3cad020bc383e370dd3a915009c87d4d6041af06e7de85eb",
+  "physics_overrides": {},
+  "native_modules": {
+    "rclpy": {
+      "path": "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py",
+      "sha256": "9badf7f55c7db661545c294cc38974076bb3208d30a921b165200ecf749084cd"
+    },
+    "f110_gym.envs.f110_env": {
+      "path": "/home/danielbejaranov/Projects/Project-ROS/external/f1tenth_gym/gym/f110_gym/envs/f110_env.py",
+      "sha256": "81d0e7c5ab310ec2fadc376bf2b629dec8c33597c78cd211f11791bedb626436"
+    },
+    "daniel_gap.fast_core": {
+      "path": "/home/danielbejaranov/Projects/Project-ROS/daniel_gap/fast_core.py",
+      "sha256": "f73bd23e916e9be61d560bdfd0117189c7a9587eeb1472d5283e285bf3c0ecd8"
+    },
+    "daniel_gap.obstacle_core": {
+      "path": "/home/danielbejaranov/Projects/Project-ROS/daniel_gap/obstacle_core.py",
+      "sha256": "d8ccf126ab6dc625da451695a94fe192b66245b4b3c950f050cce201d09c8e1e"
+    }
+  },
+  "source_sha256": {
+    "fleet_bridge.py": "38cd77ef122ec4ea1f3c662a89125794203e73ff30353e3808d49e4d48176d17",
+    "fleet_common.py": "5b95a1403b03204b24c0cc0c92af57fca561ece148b7a8fc850b859fd9e27113",
+    "run_fleet.py": "bb02407aae81b0edfacc2845c420616a5fc8d985e33237ccceacd27fff7b9b68",
+    "fleet_monitor.py": "495fdf28d5ba4a3ff08f5d8ecf9e1c7ca1139d3933df0119eae187ba02aec841",
+    "validate_fleet.py": "4207590ebb464e261ac27fc899113137711be0a841d9fcbcdd94a12b1311b884",
+    "fleet_controller.py": "d3e3cc557d55e699afbd6944138854131418df70bd9d76536020ba8ff6cbf41c"
+  },
+  "display": ":212",
+  "domain": 212,
+  "scan_stride": 1,
+  "follow_scale": 35.0,
+  "video_source": "actual RViz X11 framebuffer",
+  "video_requested": true,
+  "timing_note": "Simulation /clock lap times; lockstep video preserves actual wall capture duration.",
+  "capture_layout": [
+    {
+      "window_id": 2097298,
+      "title": "Project-ROS | mapa completo RViz",
+      "rectangle": [
+        0,
+        0,
+        1050,
+        1080
+      ]
+    },
+    {
+      "window_id": 4194450,
+      "title": "Project-ROS | seguimiento RViz",
+      "rectangle": [
+        1050,
+        0,
+        870,
+        650
+      ]
+    },
+    {
+      "window_id": 14680076,
+      "title": "Project-ROS | consola de ejecucion",
+      "rectangle": [
+        1050,
+        650,
+        870,
+        430
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "xvfb",
+      "pid": 11263,
+      "command": [
+        "/home/danielbejaranov/Projects/Project-ROS/.tools/Xvfb",
+        ":212",
+        "-screen",
+        "0",
+        "1920x1080x24",
+        "-ac",
+        "-nolisten",
+        "tcp",
+        "-noreset"
+      ]
+    },
+    {
+      "name": "monitor",
+      "pid": 11269,
+      "command": [
+        "/home/danielbejaranov/Projects/Project-ROS/.venv/bin/python3",
+        "/home/danielbejaranov/Projects/Project-ROS/scenarios/fleet_monitor.py",
+        "--config",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/fleet.yaml",
+        "--environment",
+        "free",
+        "--out",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/run",
+        "--timeout",
+        "3600.0",
+        "--scan-stride",
+        "1"
+      ]
+    },
+    {
+      "name": "infrastructure",
+      "pid": 11295,
+      "command": [
+        "ros2",
+        "launch",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/fleet_infrastructure.launch.py"
+      ]
+    },
+    {
+      "name": "bridge",
+      "pid": 11296,
+      "command": [
+        "/home/danielbejaranov/Projects/Project-ROS/.venv/bin/python3",
+        "/home/danielbejaranov/Projects/Project-ROS/scenarios/fleet_bridge.py",
+        "--config",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/fleet.yaml",
+        "--map-stem",
+        "/home/danielbejaranov/Projects/Project-ROS/results/Sakhir_map",
+        "--mode",
+        "lockstep"
+      ]
+    },
+    {
+      "name": "terminal",
+      "pid": 11761,
+      "command": [
+        "/home/danielbejaranov/Projects/Project-ROS/.tools/xterm",
+        "-ut",
+        "-u8",
+        "-T",
+        "Project-ROS | consola de ejecucion",
+        "-n",
+        "Project-ROS",
+        "-bg",
+        "#071019",
+        "-fg",
+        "#dcf6e6",
+        "-fa",
+        "Monospace",
+        "-fs",
+        "10",
+        "-sb",
+        "-sl",
+        "4000",
+        "-geometry",
+        "108x25+1050+650",
+        "-e",
+        "/bin/bash",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/capture_console.sh"
+      ]
+    },
+    {
+      "name": "capture",
+      "pid": 11851,
+      "command": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-nostats",
+        "-f",
+        "x11grab",
+        "-framerate",
+        "15",
+        "-video_size",
+        "1920x1080",
+        "-i",
+        ":212.0",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "2",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "23",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/evidencia_fleet_ros2_rviz.mp4"
+      ]
+    },
+    {
+      "name": "controllers",
+      "pid": 11861,
+      "command": [
+        "/home/danielbejaranov/Projects/Project-ROS/.venv/bin/python3",
+        "/home/danielbejaranov/Projects/Project-ROS/scenarios/fleet_controller.py",
+        "--config",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/fleet.yaml",
+        "--environment",
+        "free",
+        "--out",
+        "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_free_10laps_20261203_01/run",
+        "--ros-args",
+        "-p",
+        "use_sim_time:=true"
+      ]
+    }
+  ],
+  "summary": {
+    "runtime": "native ROS 2 Humble / DDS",
+    "agent_count": 4,
+    "environment": "free",
+    "completed": true,
+    "reason": "completed",
+    "vehicles": {
+      "car1": {
+        "vehicle": "car1",
+        "laps": [
+          126.43,
+          125.91999999999999,
+          125.72,
+          125.67000000000002,
+          125.63999999999999,
+          125.60000000000002,
+          125.60000000000002,
+          125.58999999999992,
+          125.59000000000003,
+          125.57999999999993
+        ],
+        "target_laps": 10,
+        "finished": true,
+        "global_stop": true,
+        "invalid": false,
+        "collision": false,
+        "origin": 0.0,
+        "current_lap_seconds": 4.420000000000073,
+        "sim_time": 1261.76,
+        "x": 0.9509915417392655,
+        "y": 14.33703161397307,
+        "measured_vx": 1.243405524201004e-38
+      },
+      "car2": {
+        "vehicle": "car2",
+        "laps": [
+          126.33,
+          125.74,
+          125.67000000000002,
+          125.63,
+          125.60000000000002,
+          125.55999999999995,
+          125.55000000000007,
+          125.59999999999991,
+          125.53000000000009,
+          125.6099999999999
+        ],
+        "target_laps": 10,
+        "finished": true,
+        "global_stop": true,
+        "invalid": false,
+        "collision": false,
+        "origin": 0.0,
+        "current_lap_seconds": 4.940000000000055,
+        "sim_time": 1261.76,
+        "x": 0.0665363912689232,
+        "y": 7.518145933964636,
+        "measured_vx": 1.243405524201004e-38
+      },
+      "car3": {
+        "vehicle": "car3",
+        "laps": [
+          126.06,
+          125.65,
+          125.56999999999996,
+          125.55000000000001,
+          125.56,
+          125.55000000000007,
+          125.55999999999995,
+          125.5,
+          125.55999999999995,
+          125.55999999999995
+        ],
+        "target_laps": 10,
+        "finished": true,
+        "global_stop": true,
+        "invalid": false,
+        "collision": false,
+        "origin": 0.0,
+        "current_lap_seconds": 5.6400000000001,
+        "sim_time": 1261.76,
+        "x": 0.3447145221858923,
+        "y": 0.07067953833233942,
+        "measured_vx": 1.243405524201004e-38
+      },
+      "car4": {
+        "vehicle": "car4",
+        "laps": [
+          125.81,
+          125.5,
+          125.52999999999997,
+          125.54000000000002,
+          125.52999999999997,
+          125.53000000000009,
+          125.54999999999995,
+          125.48000000000002,
+          125.5,
+          125.52999999999997
+        ],
+        "target_laps": 10,
+        "finished": true,
+        "global_stop": true,
+        "invalid": false,
+        "collision": false,
+        "origin": 0.0,
+        "current_lap_seconds": 6.259999999999991,
+        "sim_time": 1261.76,
+        "x": -0.43823078111129127,
+        "y": -7.116087840452352,
+        "measured_vx": 1.243405524201004e-38
+      }
+    },
+    "collisions": {
+      "car1": false,
+      "car2": false,
+      "car3": false,
+      "car4": false
+    },
+    "origins": {
+      "car1": 0.0,
+      "car2": 0.0,
+      "car3": 0.0,
+      "car4": 0.0
+    },
+    "received_messages": {
+      "/clock": 126280,
+      "/car1/scan": 125463,
+      "/car1/odom": 125436,
+      "/car1/drive": 127509,
+      "/car1/collision": 126279,
+      "/car1/status": 126178,
+      "/car1/timing_origin": 1,
+      "/car2/scan": 125344,
+      "/car2/odom": 125328,
+      "/car2/drive": 127496,
+      "/car2/collision": 126279,
+      "/car2/status": 126178,
+      "/car2/timing_origin": 1,
+      "/car3/scan": 125274,
+      "/car3/odom": 125250,
+      "/car3/drive": 127490,
+      "/car3/collision": 126279,
+      "/car3/status": 126178,
+      "/car3/timing_origin": 1,
+      "/car4/scan": 125170,
+      "/car4/odom": 125149,
+      "/car4/drive": 127487,
+      "/car4/collision": 126279,
+      "/car4/status": 126178,
+      "/car4/timing_origin": 1
+    },
+    "stored_messages": {
+      "/clock": 126280,
+      "/car1/scan": 125463,
+      "/car1/odom": 125436,
+      "/car1/drive": 127509,
+      "/car1/collision": 126279,
+      "/car1/status": 126178,
+      "/car1/timing_origin": 1,
+      "/car2/scan": 125344,
+      "/car2/odom": 125328,
+      "/car2/drive": 127496,
+      "/car2/collision": 126279,
+      "/car2/status": 126178,
+      "/car2/timing_origin": 1,
+      "/car3/scan": 125274,
+      "/car3/odom": 125250,
+      "/car3/drive": 127490,
+      "/car3/collision": 126279,
+      "/car3/status": 126178,
+      "/car3/timing_origin": 1,
+      "/car4/scan": 125170,
+      "/car4/odom": 125149,
+      "/car4/drive": 127487,
+      "/car4/collision": 126279,
+      "/car4/status": 126178,
+      "/car4/timing_origin": 1
+    },
+    "sim_seconds": 1261.77,
+    "target_laps": 10,
+    "stopped_sim_seconds": 4.0,
+    "wall_seconds": 1225.328530488,
+    "finish_protocol": "Each car completes target full laps from its own start gate; extra laps retained; simultaneous guided stop and four stopped simulation seconds.",
+    "recording_profile": "validation_full_received",
+    "scan_stride": 1,
+    "scan_topics": [
+      "/car1/scan",
+      "/car2/scan",
+      "/car3/scan",
+      "/car4/scan"
+    ],
+    "bag_scan_sampling": "all received LaserScan messages (stride=1)",
+    "bag_timestamp_policy": {
+      "unit": "ns of simulation time",
+      "header_stamp_topics": [
+        "/car1/odom",
+        "/car1/scan",
+        "/car2/odom",
+        "/car2/scan",
+        "/car3/odom",
+        "/car3/scan",
+        "/car4/odom",
+        "/car4/scan"
+      ],
+      "/clock": "message.clock, including the current message",
+      "other_topics": "latest received /clock; zero before the first clock"
+    },
+    "telemetry_schema": {
+      "version": 2,
+      "columns": [
+        "sim_time",
+        "x",
+        "y",
+        "yaw",
+        "measured_vx",
+        "measured_vy",
+        "command_speed",
+        "laps"
+      ],
+      "received_odom_stride": 10,
+      "units": {
+        "sim_time": "s",
+        "x": "m",
+        "y": "m",
+        "yaw": "rad",
+        "measured_vx": "m/s",
+        "measured_vy": "m/s",
+        "command_speed": "m/s",
+        "laps": "count"
+      },
+      "semantics": {
+        "sim_time": "Odometry.header.stamp",
+        "position": "Odometry.pose.pose.position in header.frame_id",
+        "measured_vx": "Odometry.twist.twist.linear.x; measured model velocity, not a speed command",
+        "measured_vy": "Odometry.twist.twist.linear.y; velocity in child_frame_id",
+        "command_speed": "last received AckermannDriveStamped.drive.speed; held value, not measured velocity",
+        "sampling": "CSV is a preview: first and every tenth received odometry; bag retains every received odometry"
+      }
+    },
+    "coverage_note": "Counters distinguish received DDS callbacks from successfully stored messages; they do not prove that every simulator publication reached the observer."
+  },
+  "ended_utc": "2026-12-03T23:49:34.493298+00:00",
+  "audit_exit": 0,
+  "process_exit": [
+    {
+      "name": "controllers",
+      "returncode": 0,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "capture",
+      "returncode": 255,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "terminal",
+      "returncode": 2,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "bridge",
+      "returncode": 0,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "infrastructure",
+      "returncode": 0,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "monitor",
+      "returncode": 0,
+      "cleanup_escalation": null
+    },
+    {
+      "name": "xvfb",
+      "returncode": 0,
+      "cleanup_escalation": null
+    }
+  ],
+  "wall_seconds": 1448.3171536040002
+}

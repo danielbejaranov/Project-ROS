@@ -1,0 +1,66 @@
+{
+  "mode": "lockstep",
+  "source_completed_and_closed": true,
+  "ended_utc": "2026-12-03T23:49:34.493298+00:00",
+  "source_before": {
+    "sha256": "780e1da8d2cf4371e3b7ae816f4bae2bc65ee1329e5312e45b762dcd01e1bcb6",
+    "bytes": 127122910,
+    "mtime_ns": 1796341773888750509
+  },
+  "source_after": {
+    "sha256": "780e1da8d2cf4371e3b7ae816f4bae2bc65ee1329e5312e45b762dcd01e1bcb6",
+    "bytes": 127122910,
+    "mtime_ns": 1796341773888750509
+  },
+  "output": {
+    "sha256": "aae55be28bdfe3f71b7bed9b933957c16abe9d12b5e30b66087da1f23f38965a",
+    "bytes": 202185253
+  },
+  "checks": {
+    "source_unchanged": true,
+    "source_full_decode": true,
+    "output_full_decode": true,
+    "frames_unchanged": true,
+    "width_unchanged": true,
+    "height_unchanged": true,
+    "frame_rate_unchanged": true,
+    "video_duration_unchanged": true,
+    "container_duration_within_2ms": true,
+    "h264_baseline_level4": true,
+    "yuv420p": true,
+    "aac_stereo_silent_source": true,
+    "faststart": true
+  },
+  "passed": 13,
+  "total": 13,
+  "timing_note": "Real ROS2/Gym/RViz X11 capture in lockstep mode. Video preserves original wall-clock capture, dimensions, frame rate and frame count. No acceleration, cuts, crop, scaling, inserted visual frames or synthetic motion.",
+  "source_video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "15/1",
+    "duration": "1435.800000",
+    "nb_frames": "21537"
+  },
+  "output_video": {
+    "codec_name": "h264",
+    "profile": "Constrained Baseline",
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "15/1",
+    "duration": "1435.800000",
+    "nb_frames": "21537"
+  },
+  "visual_review": {
+    "reviewed_samples": [
+      "compatible_middle.png",
+      "compatible_final.png"
+    ],
+    "live_preflight_and_progress_also_reviewed": true,
+    "four_vehicle_labels_and_counters_visible": true,
+    "real_execution_console_visible": true,
+    "final_real_audit_verdict_visible": true,
+    "no_codex_in_reviewed_frames_or_runtime_logs": true,
+    "five_obstacle_labels_visible": false
+  }
+}

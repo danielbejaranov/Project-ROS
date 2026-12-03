@@ -24,6 +24,8 @@ Los CSV de telemetría incluyen tiempo simulado, posición `x/y` (m), orientaci�
 
 La primera parte registró cero contactos y aprobó 17/17 comprobaciones de auditoría, con mejor vuelta de **50,82 s** y media de **51,340 s**. Los resultados y los comandos de esta guía principal corresponden a esa prueba. La segunda parte tiene [dos escenarios reproducibles](scenarios/README.md), que se ejecutan y auditan por separado.
 
+El [modo de cuatro vehículos](scenarios/FLOTA.md) permite circular y registrar a los cuatro coches en ambos ambientes: pista libre y pista con cinco obstáculos.
+
 Esta guía prepara el proyecto dentro de su propio clon. No requiere las carpetas, los rosbags ni el entorno Python del equipo del autor. Ejecuta los comandos desde la raíz del repositorio, salvo cuando se indique otra cosa.
 
 ## 1. Requisitos y alcance
@@ -94,7 +96,7 @@ external/f1tenth_gym/       Motor externo en el commit fijado
 
 Los dos paquetes se compilan como hermanos. Clonar únicamente este repositorio dentro de un `src/` y ejecutar colcon sin preparar el bridge anidado no es el procedimiento de esta guía.
 
-`check` debe terminar con código **0** y todas sus comprobaciones aprobadas: Python y módulos, ROS nativo, ambos paquetes, herramientas y mapa. Las pruebas actuales deben mostrar **19 passed** (núcleo, escenarios y registro). No continúes si falla una comprobación. La primera preparación y la primera ejecución pueden tardar por las descargas y la compilación JIT de Numba.
+`check` debe terminar con código **0** y todas sus comprobaciones aprobadas: Python y módulos, ROS nativo, ambos paquetes, herramientas y mapa. Las pruebas actuales deben mostrar **27 passed** (núcleo, escenarios, registro y cuatro vehículos). No continúes si falla una comprobación. La primera preparación y la primera ejecución pueden tardar por las descargas y la compilación JIT de Numba.
 
 `start_ros2.sh` activa ROS, `.venv` y el overlay en cada llamada. No necesitas activar nada manualmente ni añadir rutas al perfil de tu usuario. En cada terminal nueva, vuelve a la raíz y utiliza el mismo lanzador.
 
