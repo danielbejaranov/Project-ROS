@@ -1,0 +1,250 @@
+{
+  "source": "Closed native ROS 2 two-car bag from 2026-11-26; no new four-car overtakes claimed",
+  "source_summary_sha256": "e99aa35ad4bec292a818ef7829a89e80c1ee4fa62233db9eff0f8698c2f1679e",
+  "observer_sha256": "5fda7818203d074b0a5c3f061ba4b5d81626464d2eb255f6e357dd7992160e47",
+  "received_odometry": {
+    "ego": 125353,
+    "opp": 125158
+  },
+  "old_confirmed_count": 4,
+  "new_confirmed_count": 4,
+  "old_confirmed_seconds": [
+    19.53,
+    395.67,
+    772.409999999,
+    1149.389999999
+  ],
+  "new_confirmed_seconds": [
+    19.53,
+    395.67,
+    772.409999999,
+    1149.389999999
+  ],
+  "events": [
+    {
+      "overtaker": "ego",
+      "overtaken": "opp",
+      "before": {
+        "sim_time": 17.67,
+        "ego": [
+          11.632091252314806,
+          -33.75348739611159,
+          0.5018854872804636
+        ],
+        "opp": [
+          12.225334641199295,
+          -32.69635440383964,
+          0.47469859472253967
+        ],
+        "centre_distance": 1.2122161035908532,
+        "relative_longitudinal": -1.0108329669806997,
+        "relative_lateral": -0.6690923663217099,
+        "heading_cosine": 0.9996304591988324
+      },
+      "ahead": {
+        "sim_time": 19.03,
+        "ego": [
+          17.48202375572882,
+          -30.372773991347767,
+          0.5168330092617116
+        ],
+        "opp": [
+          16.197969670020893,
+          -30.379532811814453,
+          0.6600670013928744
+        ],
+        "centre_distance": 1.2840718736415522,
+        "relative_longitudinal": 1.0184843061865343,
+        "relative_lateral": -0.7820040247524689,
+        "heading_cosine": 0.9897595374805218
+      },
+      "confirmed": {
+        "sim_time": 19.53,
+        "ego": [
+          19.638784230077384,
+          -29.108832712399174,
+          0.5485996083244095
+        ],
+        "opp": [
+          17.12763787874429,
+          -30.140693741779035,
+          -0.13453037559951775
+        ],
+        "centre_distance": 2.714883640557431,
+        "relative_longitudinal": 2.3500584062036585,
+        "relative_lateral": 1.359344941211719,
+        "heading_cosine": 0.7756008010489555
+      },
+      "criterion": "nearby same-direction behind<-1m to ahead>1m sustained0.5s"
+    },
+    {
+      "overtaker": "ego",
+      "overtaken": "opp",
+      "before": {
+        "sim_time": 393.78,
+        "ego": [
+          8.434390243170062,
+          -35.472766845354954,
+          0.4923111373646353
+        ],
+        "opp": [
+          9.02020862945153,
+          -34.40178614688997,
+          0.4711753199332649
+        ],
+        "centre_distance": 1.220730452716721,
+        "relative_longitudinal": -1.008139304156526,
+        "relative_lateral": -0.6883589046455101,
+        "heading_cosine": 0.9997766469256818
+      },
+      "ahead": {
+        "sim_time": 395.17,
+        "ego": [
+          14.430055535981419,
+          -31.991771970757508,
+          0.5266355453533761
+        ],
+        "opp": [
+          13.227953630265347,
+          -32.02053408673863,
+          0.5735004079215057
+        ],
+        "centre_distance": 1.2024459451642402,
+        "relative_longitudinal": 1.0253795081156836,
+        "relative_lateral": -0.628070947726737,
+        "heading_cosine": 0.998902043305233
+      },
+      "confirmed": {
+        "sim_time": 395.67,
+        "ego": [
+          16.589486259663996,
+          -30.732129668581628,
+          0.5306384813353379
+        ],
+        "opp": [
+          14.07140545602114,
+          -31.880703843716912,
+          0.16557087740111848
+        ],
+        "centre_distance": 2.7676621125893153,
+        "relative_longitudinal": 2.672947349390141,
+        "relative_lateral": 0.7178481990299714,
+        "heading_cosine": 0.9340996278534589
+      },
+      "criterion": "nearby same-direction behind<-1m to ahead>1m sustained0.5s"
+    },
+    {
+      "overtaker": "ego",
+      "overtaken": "opp",
+      "before": {
+        "sim_time": 770.519999999,
+        "ego": [
+          7.4745507289130835,
+          -35.965529405178714,
+          0.47412214151033627
+        ],
+        "opp": [
+          8.079462883905146,
+          -34.93914726029434,
+          0.46732997505843554
+        ],
+        "centre_distance": 1.191376943957951,
+        "relative_longitudinal": -1.0024394721765904,
+        "relative_lateral": -0.643812183184588,
+        "heading_cosine": 0.9999769333261239
+      },
+      "ahead": {
+        "sim_time": 771.909999999,
+        "ego": [
+          13.496369914534082,
+          -32.551442339828725,
+          0.5249770920606527
+        ],
+        "opp": [
+          12.2995987850705,
+          -32.57113395551415,
+          0.5641096000496433
+        ],
+        "centre_distance": 1.1969331209578247,
+        "relative_longitudinal": 1.0218777840345754,
+        "relative_lateral": -0.6232292439724118,
+        "heading_cosine": 0.9992344211143652
+      },
+      "confirmed": {
+        "sim_time": 772.409999999,
+        "ego": [
+          15.661885096274277,
+          -31.302295738681792,
+          0.5148508310300687
+        ],
+        "opp": [
+          13.15462029339644,
+          -32.42341660024991,
+          0.1484627027016041
+        ],
+        "centre_distance": 2.7465048294137913,
+        "relative_longitudinal": 2.645517855671068,
+        "relative_lateral": 0.7379187308361477,
+        "heading_cosine": 0.9336273699147984
+      },
+      "criterion": "nearby same-direction behind<-1m to ahead>1m sustained0.5s"
+    },
+    {
+      "overtaker": "ego",
+      "overtaken": "opp",
+      "before": {
+        "sim_time": 1147.509999999,
+        "ego": [
+          7.220840725674139,
+          -36.07845405416564,
+          0.477860155763379
+        ],
+        "opp": [
+          7.828629490854006,
+          -35.038267142155966,
+          0.46621953812915606
+        ],
+        "centre_distance": 1.2047389738010001,
+        "relative_longitudinal": -1.0104989582624677,
+        "relative_lateral": -0.6559632995416391,
+        "heading_cosine": 0.9999322487755988
+      },
+      "ahead": {
+        "sim_time": 1148.889999999,
+        "ego": [
+          13.208724272690725,
+          -32.690432924690164,
+          0.5328052135274494
+        ],
+        "opp": [
+          12.026434913427867,
+          -32.70121218217281,
+          0.5520772053428235
+        ],
+        "centre_distance": 1.1823384969703294,
+        "relative_longitudinal": 1.0122981085725997,
+        "relative_lateral": -0.6108820350922058,
+        "heading_cosine": 0.9998143009133772
+      },
+      "confirmed": {
+        "sim_time": 1149.389999999,
+        "ego": [
+          15.375570985293907,
+          -31.443595107285002,
+          0.5162477563478572
+        ],
+        "opp": [
+          12.891310357584013,
+          -32.576216510779986,
+          0.13936755638260215
+        ],
+        "centre_distance": 2.7302714352321273,
+        "relative_longitudinal": 2.61751354025087,
+        "relative_lateral": 0.7765339507374154,
+        "heading_cosine": 0.9298173119791954
+      },
+      "criterion": "nearby same-direction behind<-1m to ahead>1m sustained0.5s"
+    }
+  ],
+  "passed": true
+}

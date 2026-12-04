@@ -1,0 +1,64 @@
+{
+  "scope": "Final presentation smoke validation, one lap per car in each environment. Previous ten-lap results are separate.",
+  "environments": [
+    {
+      "environment": "free",
+      "checks": "84/84",
+      "data_checks": "90/90",
+      "laps": {
+        "car1": 1,
+        "car2": 1,
+        "car3": 1,
+        "car4": 1
+      },
+      "overtakes": {
+        "car1": {
+          "made": 0,
+          "received": 0
+        },
+        "car2": {
+          "made": 0,
+          "received": 0
+        },
+        "car3": {
+          "made": 0,
+          "received": 0
+        },
+        "car4": {
+          "made": 0,
+          "received": 0
+        }
+      }
+    },
+    {
+      "environment": "obstacles",
+      "checks": "85/85",
+      "data_checks": "90/90",
+      "laps": {
+        "car1": 1,
+        "car2": 1,
+        "car3": 1,
+        "car4": 1
+      },
+      "overtakes": {
+        "car1": {
+          "made": 0,
+          "received": 0
+        },
+        "car2": {
+          "made": 0,
+          "received": 0
+        },
+        "car3": {
+          "made": 0,
+          "received": 0
+        },
+        "car4": {
+          "made": 0,
+          "received": 0
+        }
+      }
+    }
+  ],
+  "previous_two_car_replay_passed": true
+}

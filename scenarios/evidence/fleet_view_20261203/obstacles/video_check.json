@@ -1,0 +1,13 @@
+{
+  "scope": "Direct unedited X11 capture of native ROS 2 RViz and four xterm consoles. One lap per car; not ten-lap evidence.",
+  "video_sha256": "ee8daf64adb5d7af88cab947fdc071ca7016f1dfdff2d68278d39d995c0d6cdb",
+  "bytes": 20640618,
+  "full_decode_exit": 0,
+  "full_decode_errors": "",
+  "duration": 167.2,
+  "width": 1920,
+  "height": 1080,
+  "frames": 2508,
+  "fps": "15/1",
+  "pixel_format": "yuv420p"
+}

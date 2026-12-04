@@ -1,0 +1,1145 @@
+{
+  "passed": true,
+  "checks": {
+    "four_physical_agents": true,
+    "native_ros_runtime": true,
+    "no_physics_overrides": true,
+    "summary_completed": true,
+    "manifest_completed_observation": true,
+    "clock_monotonic": true,
+    "recorded_numbers_finite": true,
+    "recording_integrity": true,
+    "all_four_synchronised_odometry": true,
+    "map_image_unchanged": true,
+    "map_yaml_unchanged": true,
+    "exactly_five_static_obstacles": true,
+    "audited_obstacle_map": true,
+    "car1_at_least_target_laps": true,
+    "car1_indices_sequential": true,
+    "car1_lap_times_positive": true,
+    "car1_all_actual_laps_recount_agrees": true,
+    "car1_csv_summary_agree": true,
+    "car1_counter_valid": true,
+    "car1_own_start_gate": true,
+    "car1_timing_origin": true,
+    "car1_each_lap_full_route": true,
+    "car1_all_centres_on_track": true,
+    "car1_collision_flags_present": true,
+    "car1_no_collision_flags": true,
+    "car1_scan_present": true,
+    "car1_bounded_speed_commands": true,
+    "car1_bounded_steering_commands": true,
+    "car1_final_command_zero": true,
+    "car1_physically_stopped": true,
+    "car2_at_least_target_laps": true,
+    "car2_indices_sequential": true,
+    "car2_lap_times_positive": true,
+    "car2_all_actual_laps_recount_agrees": true,
+    "car2_csv_summary_agree": true,
+    "car2_counter_valid": true,
+    "car2_own_start_gate": true,
+    "car2_timing_origin": true,
+    "car2_each_lap_full_route": true,
+    "car2_all_centres_on_track": true,
+    "car2_collision_flags_present": true,
+    "car2_no_collision_flags": true,
+    "car2_scan_present": true,
+    "car2_bounded_speed_commands": true,
+    "car2_bounded_steering_commands": true,
+    "car2_final_command_zero": true,
+    "car2_physically_stopped": true,
+    "car3_at_least_target_laps": true,
+    "car3_indices_sequential": true,
+    "car3_lap_times_positive": true,
+    "car3_all_actual_laps_recount_agrees": true,
+    "car3_csv_summary_agree": true,
+    "car3_counter_valid": true,
+    "car3_own_start_gate": true,
+    "car3_timing_origin": true,
+    "car3_each_lap_full_route": true,
+    "car3_all_centres_on_track": true,
+    "car3_collision_flags_present": true,
+    "car3_no_collision_flags": true,
+    "car3_scan_present": true,
+    "car3_bounded_speed_commands": true,
+    "car3_bounded_steering_commands": true,
+    "car3_final_command_zero": true,
+    "car3_physically_stopped": true,
+    "car4_at_least_target_laps": true,
+    "car4_indices_sequential": true,
+    "car4_lap_times_positive": true,
+    "car4_all_actual_laps_recount_agrees": true,
+    "car4_csv_summary_agree": true,
+    "car4_counter_valid": true,
+    "car4_own_start_gate": true,
+    "car4_timing_origin": true,
+    "car4_each_lap_full_route": true,
+    "car4_all_centres_on_track": true,
+    "car4_collision_flags_present": true,
+    "car4_no_collision_flags": true,
+    "car4_scan_present": true,
+    "car4_bounded_speed_commands": true,
+    "car4_bounded_steering_commands": true,
+    "car4_final_command_zero": true,
+    "car4_physically_stopped": true,
+    "four_cars_stopped_four_sim_seconds": true,
+    "overtakes_recount_agrees": true,
+    "overtake_counters_agree": true,
+    "overtake_event_file_agrees": true
+  },
+  "environment": "obstacles",
+  "target_laps": 1,
+  "vehicles": {
+    "car1": {
+      "actual_lap_count": 1,
+      "target_lap_count": 1,
+      "extra_lap_count": 0,
+      "lap_times": [
+        115.54
+      ],
+      "recount_times": [
+        115.54
+      ],
+      "best_first_target": 115.54,
+      "outside_track": 0,
+      "positive_collision_flags": 0,
+      "route_coverage": [
+        {
+          "lap": 1,
+          "passed_all_five_in_order": true,
+          "events": [
+            {
+              "obstacle": "O1",
+              "stamp": 5.95
+            },
+            {
+              "obstacle": "O2",
+              "stamp": 26.42
+            },
+            {
+              "obstacle": "O3",
+              "stamp": 49.48
+            },
+            {
+              "obstacle": "O4",
+              "stamp": 72.95
+            },
+            {
+              "obstacle": "O5",
+              "stamp": 93.89
+            }
+          ]
+        }
+      ],
+      "final_measured_vx": 1.3100943055997012e-38,
+      "max_command_speed": 4.0
+    },
+    "car2": {
+      "actual_lap_count": 1,
+      "target_lap_count": 1,
+      "extra_lap_count": 0,
+      "lap_times": [
+        115.53
+      ],
+      "recount_times": [
+        115.53
+      ],
+      "best_first_target": 115.53,
+      "outside_track": 0,
+      "positive_collision_flags": 0,
+      "route_coverage": [
+        {
+          "lap": 1,
+          "passed_all_five_in_order": true,
+          "events": [
+            {
+              "obstacle": "O1",
+              "stamp": 4.7
+            },
+            {
+              "obstacle": "O2",
+              "stamp": 25.2
+            },
+            {
+              "obstacle": "O3",
+              "stamp": 48.27
+            },
+            {
+              "obstacle": "O4",
+              "stamp": 71.76
+            },
+            {
+              "obstacle": "O5",
+              "stamp": 92.69
+            }
+          ]
+        }
+      ],
+      "final_measured_vx": 1.3100943055997012e-38,
+      "max_command_speed": 4.0
+    },
+    "car3": {
+      "actual_lap_count": 1,
+      "target_lap_count": 1,
+      "extra_lap_count": 0,
+      "lap_times": [
+        115.59
+      ],
+      "recount_times": [
+        115.59
+      ],
+      "best_first_target": 115.59,
+      "outside_track": 0,
+      "positive_collision_flags": 0,
+      "route_coverage": [
+        {
+          "lap": 1,
+          "passed_all_five_in_order": true,
+          "events": [
+            {
+              "obstacle": "O1",
+              "stamp": 3.47
+            },
+            {
+              "obstacle": "O2",
+              "stamp": 23.96
+            },
+            {
+              "obstacle": "O3",
+              "stamp": 47.01
+            },
+            {
+              "obstacle": "O4",
+              "stamp": 70.47
+            },
+            {
+              "obstacle": "O5",
+              "stamp": 91.44
+            }
+          ]
+        }
+      ],
+      "final_measured_vx": 1.3100943055997012e-38,
+      "max_command_speed": 4.0
+    },
+    "car4": {
+      "actual_lap_count": 1,
+      "target_lap_count": 1,
+      "extra_lap_count": 0,
+      "lap_times": [
+        115.96
+      ],
+      "recount_times": [
+        115.96
+      ],
+      "best_first_target": 115.96,
+      "outside_track": 0,
+      "positive_collision_flags": 0,
+      "route_coverage": [
+        {
+          "lap": 1,
+          "passed_all_five_in_order": true,
+          "events": [
+            {
+              "obstacle": "O1",
+              "stamp": 2.52
+            },
+            {
+              "obstacle": "O2",
+              "stamp": 23.09
+            },
+            {
+              "obstacle": "O3",
+              "stamp": 46.15
+            },
+            {
+              "obstacle": "O4",
+              "stamp": 69.64
+            },
+            {
+              "obstacle": "O5",
+              "stamp": 90.57
+            }
+          ]
+        }
+      ],
+      "final_measured_vx": 1.3100943055997012e-38,
+      "max_command_speed": 4.0
+    }
+  },
+  "recording_check_count": 90,
+  "recording_audit": {
+    "passed": true,
+    "checks": {
+      "bag_unchanged_during_audit": true,
+      "scan_stride_declared_positive_integer": true,
+      "summary_received_counts_valid": true,
+      "summary_stored_counts_valid": true,
+      "summary_stored_counts_match_bag": true,
+      "clock_messages_present": true,
+      "clock_type_correct": true,
+      "clock_values_equal_bag_timestamps": true,
+      "sensor_timestamps_valid": true,
+      "stored_never_exceeds_received": true,
+      "declared_scan_topics_match_vehicles": true,
+      "non_scan_messages_all_received_stored": true,
+      "scan_counts_match_declared_stride": true,
+      "every_received_scan_stored": true,
+      "car1_scan_messages_present": true,
+      "car1_scan_type_correct": true,
+      "car1_odom_messages_present": true,
+      "car1_odom_type_correct": true,
+      "car1_drive_messages_present": true,
+      "car1_drive_type_correct": true,
+      "car1_odom_header_stamp_equals_bag_stamp": true,
+      "car1_scan_header_stamp_equals_bag_stamp": true,
+      "car1_odom_map_frame": true,
+      "car1_odom_vehicle_child_frame": true,
+      "car1_scan_laser_frame": true,
+      "car1_positions_and_orientation_finite": true,
+      "car1_measured_velocities_finite": true,
+      "car1_scan_geometry_and_length_valid": true,
+      "car1_command_speed_finite": true,
+      "car1_csv_required_columns": true,
+      "car1_csv_numeric_finite": true,
+      "car1_csv_rows_match_recorded_odometry": true,
+      "car1_csv_preview_sample_count": true,
+      "car2_scan_messages_present": true,
+      "car2_scan_type_correct": true,
+      "car2_odom_messages_present": true,
+      "car2_odom_type_correct": true,
+      "car2_drive_messages_present": true,
+      "car2_drive_type_correct": true,
+      "car2_odom_header_stamp_equals_bag_stamp": true,
+      "car2_scan_header_stamp_equals_bag_stamp": true,
+      "car2_odom_map_frame": true,
+      "car2_odom_vehicle_child_frame": true,
+      "car2_scan_laser_frame": true,
+      "car2_positions_and_orientation_finite": true,
+      "car2_measured_velocities_finite": true,
+      "car2_scan_geometry_and_length_valid": true,
+      "car2_command_speed_finite": true,
+      "car2_csv_required_columns": true,
+      "car2_csv_numeric_finite": true,
+      "car2_csv_rows_match_recorded_odometry": true,
+      "car2_csv_preview_sample_count": true,
+      "car3_scan_messages_present": true,
+      "car3_scan_type_correct": true,
+      "car3_odom_messages_present": true,
+      "car3_odom_type_correct": true,
+      "car3_drive_messages_present": true,
+      "car3_drive_type_correct": true,
+      "car3_odom_header_stamp_equals_bag_stamp": true,
+      "car3_scan_header_stamp_equals_bag_stamp": true,
+      "car3_odom_map_frame": true,
+      "car3_odom_vehicle_child_frame": true,
+      "car3_scan_laser_frame": true,
+      "car3_positions_and_orientation_finite": true,
+      "car3_measured_velocities_finite": true,
+      "car3_scan_geometry_and_length_valid": true,
+      "car3_command_speed_finite": true,
+      "car3_csv_required_columns": true,
+      "car3_csv_numeric_finite": true,
+      "car3_csv_rows_match_recorded_odometry": true,
+      "car3_csv_preview_sample_count": true,
+      "car4_scan_messages_present": true,
+      "car4_scan_type_correct": true,
+      "car4_odom_messages_present": true,
+      "car4_odom_type_correct": true,
+      "car4_drive_messages_present": true,
+      "car4_drive_type_correct": true,
+      "car4_odom_header_stamp_equals_bag_stamp": true,
+      "car4_scan_header_stamp_equals_bag_stamp": true,
+      "car4_odom_map_frame": true,
+      "car4_odom_vehicle_child_frame": true,
+      "car4_scan_laser_frame": true,
+      "car4_positions_and_orientation_finite": true,
+      "car4_measured_velocities_finite": true,
+      "car4_scan_geometry_and_length_valid": true,
+      "car4_command_speed_finite": true,
+      "car4_csv_required_columns": true,
+      "car4_csv_numeric_finite": true,
+      "car4_csv_rows_match_recorded_odometry": true,
+      "car4_csv_preview_sample_count": true
+    },
+    "run": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run",
+    "summary": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run/summary_fleet.json",
+    "storage_id": "sqlite3",
+    "scan_stride": 1,
+    "recording_profile": "validation_full_received",
+    "counts": {
+      "bag": {
+        "/car4/status": 12045,
+        "/car4/collision": 12148,
+        "/car4/drive": 13824,
+        "/car4/scan": 12148,
+        "/car3/status": 12045,
+        "/car3/collision": 12148,
+        "/car3/drive": 13825,
+        "/car3/odom": 12148,
+        "/car2/status": 12045,
+        "/car1/odom": 12148,
+        "/car1/collision": 12148,
+        "/car4/timing_origin": 1,
+        "/car2/scan": 12148,
+        "/clock": 12149,
+        "/car1/scan": 12148,
+        "/car1/drive": 13827,
+        "/car2/collision": 12148,
+        "/car1/status": 12045,
+        "/car4/odom": 12147,
+        "/car1/timing_origin": 1,
+        "/car3/timing_origin": 1,
+        "/car3/scan": 12148,
+        "/car2/timing_origin": 1,
+        "/car2/odom": 12148,
+        "/car2/drive": 13825
+      },
+      "summary_stored": {
+        "/clock": 12149,
+        "/car1/scan": 12148,
+        "/car1/odom": 12148,
+        "/car1/drive": 13827,
+        "/car1/collision": 12148,
+        "/car1/status": 12045,
+        "/car1/timing_origin": 1,
+        "/car2/scan": 12148,
+        "/car2/odom": 12148,
+        "/car2/drive": 13825,
+        "/car2/collision": 12148,
+        "/car2/status": 12045,
+        "/car2/timing_origin": 1,
+        "/car3/scan": 12148,
+        "/car3/odom": 12148,
+        "/car3/drive": 13825,
+        "/car3/collision": 12148,
+        "/car3/status": 12045,
+        "/car3/timing_origin": 1,
+        "/car4/scan": 12148,
+        "/car4/odom": 12147,
+        "/car4/drive": 13824,
+        "/car4/collision": 12148,
+        "/car4/status": 12045,
+        "/car4/timing_origin": 1
+      },
+      "summary_received": {
+        "/clock": 12149,
+        "/car1/scan": 12148,
+        "/car1/odom": 12148,
+        "/car1/drive": 13827,
+        "/car1/collision": 12148,
+        "/car1/status": 12045,
+        "/car1/timing_origin": 1,
+        "/car2/scan": 12148,
+        "/car2/odom": 12148,
+        "/car2/drive": 13825,
+        "/car2/collision": 12148,
+        "/car2/status": 12045,
+        "/car2/timing_origin": 1,
+        "/car3/scan": 12148,
+        "/car3/odom": 12148,
+        "/car3/drive": 13825,
+        "/car3/collision": 12148,
+        "/car3/status": 12045,
+        "/car3/timing_origin": 1,
+        "/car4/scan": 12148,
+        "/car4/odom": 12147,
+        "/car4/drive": 13824,
+        "/car4/collision": 12148,
+        "/car4/status": 12045,
+        "/car4/timing_origin": 1
+      }
+    },
+    "vehicles": {
+      "car1": {
+        "topics": {
+          "scan": "/car1/scan",
+          "odom": "/car1/odom",
+          "drive": "/car1/drive"
+        },
+        "frames_recorded": {
+          "odom_frames": [
+            "map"
+          ],
+          "child_frames": [
+            "car1/base_link"
+          ],
+          "scan_frames": [
+            "car1/laser"
+          ],
+          "command_frames": [
+            ""
+          ]
+        },
+        "position_frame": "map",
+        "velocity_frame": "car1/base_link",
+        "position": {
+          "x": {
+            "source_topic": "/car1/odom",
+            "source_field": "pose.pose.position.x",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -1.1577569651604678,
+            "max": 64.95277063159922,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.5
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.5622117184709674
+            }
+          },
+          "y": {
+            "source_topic": "/car1/odom",
+            "source_field": "pose.pose.position.y",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -38.10949102950072,
+            "max": 60.02500083747203,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 15.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 12.431745676083917
+            }
+          }
+        },
+        "variables": {
+          "measured_vx": {
+            "source_topic": "/car1/odom",
+            "source_field": "twist.twist.linear.x",
+            "unit": "m/s",
+            "frame": "car1/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 3.9999999999999956,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 1.3100943055997012e-38
+            }
+          },
+          "measured_vy": {
+            "source_topic": "/car1/odom",
+            "source_field": "twist.twist.linear.y",
+            "unit": "m/s",
+            "frame": "car1/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          },
+          "command_speed": {
+            "source_topic": "/car1/drive",
+            "source_field": "drive.speed",
+            "unit": "m/s",
+            "frame": "vehicle longitudinal speed command; header frames recorded below",
+            "count": 13827,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 4.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 4.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          }
+        },
+        "telemetry_csv": {
+          "path": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run/telemetry_car1.csv",
+          "columns": [
+            "sim_time",
+            "x",
+            "y",
+            "yaw",
+            "measured_vx",
+            "measured_vy",
+            "command_speed",
+            "laps"
+          ],
+          "rows": 1215,
+          "required_columns_present": true,
+          "numeric_finite": true,
+          "rows_matched_odometry": 1215,
+          "expected_rows_at_received_odom_stride_10": 1215
+        },
+        "scan_lengths": [
+          1080
+        ],
+        "scan_range_samples": {
+          "total": 13119840,
+          "finite_in_range": 13112751,
+          "finite_out_of_range": 7089,
+          "finite_below_range": 0,
+          "finite_above_range": 7089,
+          "finite_unclassified_invalid_bounds": 0,
+          "positive_infinity_no_return": 0,
+          "nan_invalid_return": 0,
+          "negative_infinity_invalid_return": 0
+        },
+        "scan_range_note": "Raw returns are classified without clipping or replacement. Out-of-range finite values, NaN and negative infinity are sensor-invalid returns; positive infinity means no return. They do not by themselves invalidate recording integrity."
+      },
+      "car2": {
+        "topics": {
+          "scan": "/car2/scan",
+          "odom": "/car2/odom",
+          "drive": "/car2/drive"
+        },
+        "frames_recorded": {
+          "odom_frames": [
+            "map"
+          ],
+          "child_frames": [
+            "car2/base_link"
+          ],
+          "scan_frames": [
+            "car2/laser"
+          ],
+          "command_frames": [
+            ""
+          ]
+        },
+        "position_frame": "map",
+        "velocity_frame": "car2/base_link",
+        "position": {
+          "x": {
+            "source_topic": "/car2/odom",
+            "source_field": "pose.pose.position.x",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -1.1527741068486048,
+            "max": 64.95015759907338,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.5
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.33267307477755437
+            }
+          },
+          "y": {
+            "source_topic": "/car2/odom",
+            "source_field": "pose.pose.position.y",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -38.10972672618554,
+            "max": 60.02107791673668,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 10.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 7.421598584619048
+            }
+          }
+        },
+        "variables": {
+          "measured_vx": {
+            "source_topic": "/car2/odom",
+            "source_field": "twist.twist.linear.x",
+            "unit": "m/s",
+            "frame": "car2/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 3.9999999999999956,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 1.3100943055997012e-38
+            }
+          },
+          "measured_vy": {
+            "source_topic": "/car2/odom",
+            "source_field": "twist.twist.linear.y",
+            "unit": "m/s",
+            "frame": "car2/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          },
+          "command_speed": {
+            "source_topic": "/car2/drive",
+            "source_field": "drive.speed",
+            "unit": "m/s",
+            "frame": "vehicle longitudinal speed command; header frames recorded below",
+            "count": 13825,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 4.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 4.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          }
+        },
+        "telemetry_csv": {
+          "path": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run/telemetry_car2.csv",
+          "columns": [
+            "sim_time",
+            "x",
+            "y",
+            "yaw",
+            "measured_vx",
+            "measured_vy",
+            "command_speed",
+            "laps"
+          ],
+          "rows": 1215,
+          "required_columns_present": true,
+          "numeric_finite": true,
+          "rows_matched_odometry": 1215,
+          "expected_rows_at_received_odom_stride_10": 1215
+        },
+        "scan_lengths": [
+          1080
+        ],
+        "scan_range_samples": {
+          "total": 13119840,
+          "finite_in_range": 13112899,
+          "finite_out_of_range": 6941,
+          "finite_below_range": 0,
+          "finite_above_range": 6941,
+          "finite_unclassified_invalid_bounds": 0,
+          "positive_infinity_no_return": 0,
+          "nan_invalid_return": 0,
+          "negative_infinity_invalid_return": 0
+        },
+        "scan_range_note": "Raw returns are classified without clipping or replacement. Out-of-range finite values, NaN and negative infinity are sensor-invalid returns; positive infinity means no return. They do not by themselves invalidate recording integrity."
+      },
+      "car3": {
+        "topics": {
+          "scan": "/car3/scan",
+          "odom": "/car3/odom",
+          "drive": "/car3/drive"
+        },
+        "frames_recorded": {
+          "odom_frames": [
+            "map"
+          ],
+          "child_frames": [
+            "car3/base_link"
+          ],
+          "scan_frames": [
+            "car3/laser"
+          ],
+          "command_frames": [
+            ""
+          ]
+        },
+        "position_frame": "map",
+        "velocity_frame": "car3/base_link",
+        "position": {
+          "x": {
+            "source_topic": "/car3/odom",
+            "source_field": "pose.pose.position.x",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -1.1546151466285395,
+            "max": 64.94489874807209,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.5
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.11933566228453762
+            }
+          },
+          "y": {
+            "source_topic": "/car3/odom",
+            "source_field": "pose.pose.position.y",
+            "unit": "m",
+            "frame": "map",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": -38.110540757403705,
+            "max": 60.02366562098323,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 5.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 2.6435803931588184
+            }
+          }
+        },
+        "variables": {
+          "measured_vx": {
+            "source_topic": "/car3/odom",
+            "source_field": "twist.twist.linear.x",
+            "unit": "m/s",
+            "frame": "car3/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 3.9999999999999956,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 1.3100943055997012e-38
+            }
+          },
+          "measured_vy": {
+            "source_topic": "/car3/odom",
+            "source_field": "twist.twist.linear.y",
+            "unit": "m/s",
+            "frame": "car3/base_link",
+            "count": 12148,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          },
+          "command_speed": {
+            "source_topic": "/car3/drive",
+            "source_field": "drive.speed",
+            "unit": "m/s",
+            "frame": "vehicle longitudinal speed command; header frames recorded below",
+            "count": 13825,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 4.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 3.135925769805908
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          }
+        },
+        "telemetry_csv": {
+          "path": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run/telemetry_car3.csv",
+          "columns": [
+            "sim_time",
+            "x",
+            "y",
+            "yaw",
+            "measured_vx",
+            "measured_vy",
+            "command_speed",
+            "laps"
+          ],
+          "rows": 1215,
+          "required_columns_present": true,
+          "numeric_finite": true,
+          "rows_matched_odometry": 1215,
+          "expected_rows_at_received_odom_stride_10": 1215
+        },
+        "scan_lengths": [
+          1080
+        ],
+        "scan_range_samples": {
+          "total": 13119840,
+          "finite_in_range": 13116996,
+          "finite_out_of_range": 2844,
+          "finite_below_range": 0,
+          "finite_above_range": 2844,
+          "finite_unclassified_invalid_bounds": 0,
+          "positive_infinity_no_return": 0,
+          "nan_invalid_return": 0,
+          "negative_infinity_invalid_return": 0
+        },
+        "scan_range_note": "Raw returns are classified without clipping or replacement. Out-of-range finite values, NaN and negative infinity are sensor-invalid returns; positive infinity means no return. They do not by themselves invalidate recording integrity."
+      },
+      "car4": {
+        "topics": {
+          "scan": "/car4/scan",
+          "odom": "/car4/odom",
+          "drive": "/car4/drive"
+        },
+        "frames_recorded": {
+          "odom_frames": [
+            "map"
+          ],
+          "child_frames": [
+            "car4/base_link"
+          ],
+          "scan_frames": [
+            "car4/laser"
+          ],
+          "command_frames": [
+            ""
+          ]
+        },
+        "position_frame": "map",
+        "velocity_frame": "car4/base_link",
+        "position": {
+          "x": {
+            "source_topic": "/car4/odom",
+            "source_field": "pose.pose.position.x",
+            "unit": "m",
+            "frame": "map",
+            "count": 12147,
+            "invalid_values": 0,
+            "min": -1.16026154789891,
+            "max": 64.9509008511341,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.5
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": -0.04085085572144217
+            }
+          },
+          "y": {
+            "source_topic": "/car4/odom",
+            "source_field": "pose.pose.position.y",
+            "unit": "m",
+            "frame": "map",
+            "count": 12147,
+            "invalid_values": 0,
+            "min": -38.1047690087863,
+            "max": 60.02337469961325,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": -0.8818225413824661
+            }
+          }
+        },
+        "variables": {
+          "measured_vx": {
+            "source_topic": "/car4/odom",
+            "source_field": "twist.twist.linear.x",
+            "unit": "m/s",
+            "frame": "car4/base_link",
+            "count": 12147,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 3.9999999999999956,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 1.3100943055997012e-38
+            }
+          },
+          "measured_vy": {
+            "source_topic": "/car4/odom",
+            "source_field": "twist.twist.linear.y",
+            "unit": "m/s",
+            "frame": "car4/base_link",
+            "count": 12147,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 0.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 0.0
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          },
+          "command_speed": {
+            "source_topic": "/car4/drive",
+            "source_field": "drive.speed",
+            "unit": "m/s",
+            "frame": "vehicle longitudinal speed command; header frames recorded below",
+            "count": 13824,
+            "invalid_values": 0,
+            "min": 0.0,
+            "max": 4.0,
+            "first": {
+              "timestamp_ns": 0,
+              "sim_time": 0.0,
+              "value": 2.3851466178894043
+            },
+            "last": {
+              "timestamp_ns": 120430000000,
+              "sim_time": 120.43,
+              "value": 0.0
+            }
+          }
+        },
+        "telemetry_csv": {
+          "path": "/home/danielbejaranov/Projects/Project-ROS/ros2_validation/mis_pruebas/fleet_view_obstacles_20261203_03/run/telemetry_car4.csv",
+          "columns": [
+            "sim_time",
+            "x",
+            "y",
+            "yaw",
+            "measured_vx",
+            "measured_vy",
+            "command_speed",
+            "laps"
+          ],
+          "rows": 1215,
+          "required_columns_present": true,
+          "numeric_finite": true,
+          "rows_matched_odometry": 1215,
+          "expected_rows_at_received_odom_stride_10": 1215
+        },
+        "scan_lengths": [
+          1080
+        ],
+        "scan_range_samples": {
+          "total": 13119840,
+          "finite_in_range": 13094480,
+          "finite_out_of_range": 25360,
+          "finite_below_range": 0,
+          "finite_above_range": 25360,
+          "finite_unclassified_invalid_bounds": 0,
+          "positive_infinity_no_return": 0,
+          "nan_invalid_return": 0,
+          "negative_infinity_invalid_return": 0
+        },
+        "scan_range_note": "Raw returns are classified without clipping or replacement. Out-of-range finite values, NaN and negative infinity are sensor-invalid returns; positive infinity means no return. They do not by themselves invalidate recording integrity."
+      }
+    },
+    "audited_utc": "2026-12-04T00:37:10.907130+00:00",
+    "limitations": [
+      "This checks messages received/stored by the observer; it cannot recover or count simulator publications lost before DDS callbacks.",
+      "Measured vx/vy are read from Odometry.twist.twist.linear.x/y, never inferred from Ackermann commands or differentiated positions.",
+      "Frames are checked as published by the bridge; this audit does not rotate velocities into another frame.",
+      "LaserScan range validity is reported separately from recording integrity. The official sensor noise can produce returns beyond range_max; raw values remain unchanged.",
+      "CSV is a first/every-tenth received odometry preview; command_speed is a held last-received command, not measured velocity.",
+      "Recording integrity does not replace the separate lap, collision, map and overtaking auditors."
+    ],
+    "auditor_sha256": "34bbdb7761eb3989f1e35533c4d4a73eaa3d599181b5fcf105f223ede0b7f32b"
+  },
+  "paired_samples": 12043,
+  "minimum_centre_separation": 1.8535914276115197,
+  "stopped_sim_seconds_recounted": 3.990000000000009,
+  "map": {
+    "yaml": "/home/danielbejaranov/Projects/Project-ROS/results/Sakhir_obstacles_5.yaml",
+    "image": "/home/danielbejaranov/Projects/Project-ROS/results/Sakhir_obstacles_5.png",
+    "resolution": 0.05695,
+    "origin": [
+      -26.16613846019197,
+      -46.60161969973893,
+      0.0
+    ],
+    "free_threshold": 0.196,
+    "shape": [
+      2000,
+      2000
+    ]
+  },
+  "overtakes": [],
+  "overtake_counts": {
+    "car1": {
+      "made": 0,
+      "received": 0
+    },
+    "car2": {
+      "made": 0,
+      "received": 0
+    },
+    "car3": {
+      "made": 0,
+      "received": 0
+    },
+    "car4": {
+      "made": 0,
+      "received": 0
+    }
+  },
+  "auditor_sha256": "35eb6d65a70effe7b9cc58f619d9b12ac6b0bf14d4e8ad1b7eca6af0c5372c1c",
+  "scope": "Received DDS evidence only. LapCounter and overtake replay share the live measurement algorithms. Route checks evaluate centres; contact claims use the motor flags for all four bodies. Zero overtakes is valid; overtakes are measured rather than scripted or required."
+}

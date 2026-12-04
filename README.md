@@ -96,7 +96,7 @@ external/f1tenth_gym/       Motor externo en el commit fijado
 
 Los dos paquetes se compilan como hermanos. Clonar únicamente este repositorio dentro de un `src/` y ejecutar colcon sin preparar el bridge anidado no es el procedimiento de esta guía.
 
-`check` debe terminar con código **0** y todas sus comprobaciones aprobadas: Python y módulos, ROS nativo, ambos paquetes, herramientas y mapa. Las pruebas actuales deben mostrar **27 passed** (núcleo, escenarios, registro y cuatro vehículos). No continúes si falla una comprobación. La primera preparación y la primera ejecución pueden tardar por las descargas y la compilación JIT de Numba.
+`check` debe terminar con código **0** y todas sus comprobaciones aprobadas: Python y módulos, ROS nativo, ambos paquetes, herramientas y mapa. Las pruebas actuales deben mostrar **33 passed** (núcleo, escenarios, registro y cuatro vehículos). No continúes si falla una comprobación. La primera preparación y la primera ejecución pueden tardar por las descargas y la compilación JIT de Numba.
 
 `start_ros2.sh` activa ROS, `.venv` y el overlay en cada llamada. No necesitas activar nada manualmente ni añadir rutas al perfil de tu usuario. En cada terminal nueva, vuelve a la raíz y utiliza el mismo lanzador.
 

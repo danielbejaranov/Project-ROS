@@ -32,3 +32,20 @@ Las pruebas automatizadas aprobaron **27/27** y las comprobaciones del entorno *
 Las carpetas de evidencia contienen informes pequeños y CSV de vueltas. Los rosbags completos, las telemetrías y las grabaciones se conservan en las carpetas locales de cada ejecución; no se incluyen los archivos grandes en Git. Para generar tus propias evidencias ejecuta los comandos de la guía.
 
 Alcance: se comprueban los mensajes recibidos por el observador DDS. El reconteo utiliza el mismo algoritmo de puerta con otra lectura de la odometría y el mismo reloj simulado; la comprobación geométrica evalúa los centros de los coches. No se exige un adelantamiento para esta prueba de circulación de cuatro vehículos.
+
+## Estelas temporales y cuatro consolas
+
+La actualización de la presentación se comprobó con **una vuelta completa por coche en cada ambiente**, usando ROS 2 Humble nativo, cuatro agentes físicos, sus LiDAR y capturas directas de RViz junto a cuatro terminales reales. Estas pruebas cortas se mantienen separadas de las tandas de diez vueltas de la tabla anterior. No se modificaron las políticas ni sus límites de velocidad.
+
+| Ambiente | Vueltas de cada coche | Colisiones | Controles de recorrido y eventos | Controles de datos | Adelantamientos confirmados |
+|---|---:|---:|---:|---:|---:|
+| Pista libre | 1 | 0 | 84/84 | 90/90 | 0 |
+| Cinco obstáculos | 1 | 0 | 85/85 | 90/90 | 0 |
+
+- [Auditoría de pista libre](evidence/fleet_view_20261203/free/checks_fleet.json) y [resumen](evidence/fleet_view_20261203/free/summary_fleet.json).
+- [Auditoría con obstáculos](evidence/fleet_view_20261203/obstacles/checks_fleet.json) y [resumen](evidence/fleet_view_20261203/obstacles/summary_fleet.json).
+- [Índice de evidencia de la interfaz](evidence/fleet_view_20261203/index.json): manifiestos, configuración, CSV de vueltas, cuatro logs individuales y comprobación de decodificación completa de cada captura.
+
+Las **33 pruebas automatizadas** y las **45 comprobaciones del entorno** pasan. Para comprobar también la detección positiva, el nuevo observador releyó las 250.511 odometrías recibidas de la tanda anterior de **dos coches**, del 26 de noviembre: recuperó sus cuatro adelantamientos en 19,53; 395,67; 772,41 y 1149,39 s. El [informe de reproducción](evidence/fleet_view_20261203/previous_two_car_replay.json) identifica la fuente y el hash del observador. Es una comprobación con evidencia anterior, no cuatro adelantamientos nuevos de la flota.
+
+Consulta la [guía de la vista y los criterios del adelantamiento](FLOTA.md#cómo-se-mide-un-adelantamiento). Las estelas solo conservan los últimos 12 segundos simulados en pantalla; los datos originales permanecen en el rosbag.

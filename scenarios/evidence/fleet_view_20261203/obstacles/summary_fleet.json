@@ -1,0 +1,225 @@
+{
+  "runtime": "native ROS 2 Humble / DDS",
+  "agent_count": 4,
+  "environment": "obstacles",
+  "completed": true,
+  "reason": "completed",
+  "vehicles": {
+    "car1": {
+      "vehicle": "car1",
+      "laps": [
+        115.54
+      ],
+      "target_laps": 1,
+      "finished": true,
+      "global_stop": true,
+      "invalid": false,
+      "collision": false,
+      "origin": 0.0,
+      "current_lap_seconds": 4.890000000000001,
+      "sim_time": 120.43,
+      "x": 0.5622117184709674,
+      "y": 12.431745676083917,
+      "measured_vx": 1.3100943055997012e-38
+    },
+    "car2": {
+      "vehicle": "car2",
+      "laps": [
+        115.53
+      ],
+      "target_laps": 1,
+      "finished": true,
+      "global_stop": true,
+      "invalid": false,
+      "collision": false,
+      "origin": 0.0,
+      "current_lap_seconds": 4.900000000000006,
+      "sim_time": 120.43,
+      "x": 0.33267307477755437,
+      "y": 7.421598584619048,
+      "measured_vx": 1.3100943055997012e-38
+    },
+    "car3": {
+      "vehicle": "car3",
+      "laps": [
+        115.59
+      ],
+      "target_laps": 1,
+      "finished": true,
+      "global_stop": true,
+      "invalid": false,
+      "collision": false,
+      "origin": 0.0,
+      "current_lap_seconds": 4.840000000000003,
+      "sim_time": 120.43,
+      "x": 0.11933566228453762,
+      "y": 2.6435803931588184,
+      "measured_vx": 1.3100943055997012e-38
+    },
+    "car4": {
+      "vehicle": "car4",
+      "laps": [
+        115.96
+      ],
+      "target_laps": 1,
+      "finished": true,
+      "global_stop": true,
+      "invalid": false,
+      "collision": false,
+      "origin": 0.0,
+      "current_lap_seconds": 4.470000000000013,
+      "sim_time": 120.43,
+      "x": -0.04085085572144217,
+      "y": -0.8818225413824661,
+      "measured_vx": 1.3100943055997012e-38
+    }
+  },
+  "collisions": {
+    "car1": false,
+    "car2": false,
+    "car3": false,
+    "car4": false
+  },
+  "origins": {
+    "car1": 0.0,
+    "car2": 0.0,
+    "car3": 0.0,
+    "car4": 0.0
+  },
+  "received_messages": {
+    "/clock": 12149,
+    "/car1/scan": 12148,
+    "/car1/odom": 12148,
+    "/car1/drive": 13827,
+    "/car1/collision": 12148,
+    "/car1/status": 12045,
+    "/car1/timing_origin": 1,
+    "/car2/scan": 12148,
+    "/car2/odom": 12148,
+    "/car2/drive": 13825,
+    "/car2/collision": 12148,
+    "/car2/status": 12045,
+    "/car2/timing_origin": 1,
+    "/car3/scan": 12148,
+    "/car3/odom": 12148,
+    "/car3/drive": 13825,
+    "/car3/collision": 12148,
+    "/car3/status": 12045,
+    "/car3/timing_origin": 1,
+    "/car4/scan": 12148,
+    "/car4/odom": 12147,
+    "/car4/drive": 13824,
+    "/car4/collision": 12148,
+    "/car4/status": 12045,
+    "/car4/timing_origin": 1
+  },
+  "stored_messages": {
+    "/clock": 12149,
+    "/car1/scan": 12148,
+    "/car1/odom": 12148,
+    "/car1/drive": 13827,
+    "/car1/collision": 12148,
+    "/car1/status": 12045,
+    "/car1/timing_origin": 1,
+    "/car2/scan": 12148,
+    "/car2/odom": 12148,
+    "/car2/drive": 13825,
+    "/car2/collision": 12148,
+    "/car2/status": 12045,
+    "/car2/timing_origin": 1,
+    "/car3/scan": 12148,
+    "/car3/odom": 12148,
+    "/car3/drive": 13825,
+    "/car3/collision": 12148,
+    "/car3/status": 12045,
+    "/car3/timing_origin": 1,
+    "/car4/scan": 12148,
+    "/car4/odom": 12147,
+    "/car4/drive": 13824,
+    "/car4/collision": 12148,
+    "/car4/status": 12045,
+    "/car4/timing_origin": 1
+  },
+  "sim_seconds": 120.44,
+  "target_laps": 1,
+  "stopped_sim_seconds": 4.0,
+  "wall_seconds": 156.63096250200033,
+  "overtakes": [],
+  "overtake_counts": {
+    "car1": {
+      "made": 0,
+      "received": 0
+    },
+    "car2": {
+      "made": 0,
+      "received": 0
+    },
+    "car3": {
+      "made": 0,
+      "received": 0
+    },
+    "car4": {
+      "made": 0,
+      "received": 0
+    }
+  },
+  "trail_seconds": 12.0,
+  "finish_protocol": "Each car completes target full laps from its own start gate; extra laps retained; simultaneous guided stop and four stopped simulation seconds.",
+  "recording_profile": "validation_full_received",
+  "scan_stride": 1,
+  "scan_topics": [
+    "/car1/scan",
+    "/car2/scan",
+    "/car3/scan",
+    "/car4/scan"
+  ],
+  "bag_scan_sampling": "all received LaserScan messages (stride=1)",
+  "bag_timestamp_policy": {
+    "unit": "ns of simulation time",
+    "header_stamp_topics": [
+      "/car1/odom",
+      "/car1/scan",
+      "/car2/odom",
+      "/car2/scan",
+      "/car3/odom",
+      "/car3/scan",
+      "/car4/odom",
+      "/car4/scan"
+    ],
+    "/clock": "message.clock, including the current message",
+    "other_topics": "latest received /clock; zero before the first clock"
+  },
+  "telemetry_schema": {
+    "version": 2,
+    "columns": [
+      "sim_time",
+      "x",
+      "y",
+      "yaw",
+      "measured_vx",
+      "measured_vy",
+      "command_speed",
+      "laps"
+    ],
+    "received_odom_stride": 10,
+    "units": {
+      "sim_time": "s",
+      "x": "m",
+      "y": "m",
+      "yaw": "rad",
+      "measured_vx": "m/s",
+      "measured_vy": "m/s",
+      "command_speed": "m/s",
+      "laps": "count"
+    },
+    "semantics": {
+      "sim_time": "Odometry.header.stamp",
+      "position": "Odometry.pose.pose.position in header.frame_id",
+      "measured_vx": "Odometry.twist.twist.linear.x; measured model velocity, not a speed command",
+      "measured_vy": "Odometry.twist.twist.linear.y; velocity in child_frame_id",
+      "command_speed": "last received AckermannDriveStamped.drive.speed; held value, not measured velocity",
+      "sampling": "CSV is a preview: first and every tenth received odometry; bag retains every received odometry"
+    }
+  },
+  "coverage_note": "Counters distinguish received DDS callbacks from successfully stored messages; they do not prove that every simulator publication reached the observer."
+}
