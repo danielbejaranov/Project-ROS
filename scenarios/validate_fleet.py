@@ -19,6 +19,7 @@ from rosgraph_msgs.msg import Clock
 PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT));sys.path.insert(0,str(PROJECT/'ros2_validation'))
 from scenarios.fleet_common import load_config,topics
+from scenarios.fleet_presentation import FleetOvertakes
 from scenarios.validate_static import coverage
 from daniel_gap.core import LapCounter
 from validate_run import map_regions,grid_coordinates
@@ -31,6 +32,7 @@ def audit(run,map_yaml):
     manifest=json.loads((run.parent/'manifest.json').read_text())
     summary=json.loads((run/'summary_fleet.json').read_text())
     names=[c['name'] for c in config['vehicles']];target=config['target_laps']
+    passes=FleetOvertakes(names)
     environment=config['environment'];profile=config['profiles'][environment]
     regions,info=map_regions(map_yaml)
     r,c=grid_coordinates(*config['vehicles'][0]['start'][:2],info);track=regions[int(r),int(c)]
@@ -69,6 +71,7 @@ def audit(run,map_yaml):
             yaw=math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z));vx=float(msg.twist.twist.linear.x)
             finite &= all(math.isfinite(x) for x in (stamp,p.x,p.y,yaw,vx))
             sample=(stamp,float(p.x),float(p.y),yaw,vx)
+            passes.add(name,ns,(float(p.x),float(p.y),yaw),vx)
             if car['first_pose'] is None:car['first_pose']=sample
             car['positions'].append(sample);car['counter'].update(p.x,p.y,stamp)
             car['final_speed']=vx
@@ -134,12 +137,19 @@ def audit(run,map_yaml):
             'final_measured_vx':car['final_speed'],'max_command_speed':car['max_command_speed']}
     stopped=last_pair/1e9-stopped_since if last_pair is not None and stopped_since is not None else 0.
     checks['four_cars_stopped_four_sim_seconds']=stopped>=3.95
+    if 'overtakes' in summary:
+        checks['overtakes_recount_agrees']=passes.events==summary['overtakes']
+        checks['overtake_counters_agree']=all(passes.counts(n)==summary['overtake_counts'][n] for n in names)
+        event_file=run/'overtakes.jsonl'
+        recorded=[json.loads(line) for line in event_file.read_text().splitlines()] if event_file.is_file() else None
+        checks['overtake_event_file_agrees']=recorded==passes.events
     return {'passed':all(checks.values()),'checks':checks,'environment':environment,'target_laps':target,
         'vehicles':results,'recording_check_count':len(data['checks']),'recording_audit':data,'paired_samples':paired,
         'minimum_centre_separation':minimum_separation if math.isfinite(minimum_separation) else None,
         'stopped_sim_seconds_recounted':stopped,'map':info,
+        'overtakes':passes.events,'overtake_counts':{n:passes.counts(n) for n in names},
         'auditor_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'scope':'Received DDS evidence only. LapCounter replay shares the simulation clock and counting algorithm. Route checks evaluate centres; contact claims use the motor flags for all four bodies. No overtaking is required for this four-car circulation scenario.'}
+        'scope':'Received DDS evidence only. LapCounter and overtake replay share the live measurement algorithms. Route checks evaluate centres; contact claims use the motor flags for all four bodies. Zero overtakes is valid; overtakes are measured rather than scripted or required.'}
 
 
 def main():

@@ -7,7 +7,6 @@ import json
 import math
 import os
 from pathlib import Path
-import shlex
 import shutil
 import subprocess
 import sys
@@ -19,12 +18,12 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(PROJECT));sys.path.insert(0,str(PROJECT/'ros2_validation'))
 from scenarios.fleet_common import DEFAULT_CONFIG, load_config, map_stem
 from run_real_capture import Run, digest, positive
-from capture_layout import (configure_capture_views,start_console,arrange_capture_windows,
-                           close_capture_docks,record_audit_result,resolve_terminal)
+from capture_layout import record_audit_result,resolve_terminal
+from scenarios.fleet_layout import start_car_consoles, arrange_fleet_windows, RVIZ_RECT
 from recording_policy import positive_stride
 
 
-def configure_views(out, config, console, scale):
+def configure_views(out, config, console, scale, angle):
     base=yaml.safe_load((PROJECT/'ros2_validation/overview.rviz').read_text())
     original=base['Visualization Manager']['Displays']
     model=next(d for d in original if d['Class']=='rviz_default_plugins/RobotModel')
@@ -35,11 +34,8 @@ def configure_views(out, config, console, scale):
         robot=copy.deepcopy(model);robot.pop('Links',None);robot['Name']=n.upper()+' real robot'
         robot['Description Topic']['Value']=f'/{n}/robot_description';displays.append(robot)
         rays=copy.deepcopy(scan);rays['Name']=n.upper()+' real LiDAR';rays['Topic']['Value']=f'/{n}/scan'
-        rays['Color Transformer']='FlatColor';rays['Color']=rgb;displays.append(rays)
-        displays.append({'Class':'rviz_default_plugins/Path','Name':n.upper()+' measured path',
-            'Enabled':True,'Value':True,'Topic':{'Value':f'/{n}/path','Depth':5,'Reliability Policy':'Reliable','Durability Policy':'Volatile','History Policy':'Keep Last'},
-            'Line Style':'Lines','Line Width':.07,'Color':rgb,'Alpha':1.,'Buffer Length':1})
-    displays.append({'Class':'rviz_default_plugins/MarkerArray','Name':'Four counters, timers and labels',
+        rays['Color Transformer']='FlatColor';rays['Color']=rgb;rays['Enabled']=False;rays['Value']=False;displays.append(rays)
+    displays.append({'Class':'rviz_default_plugins/MarkerArray','Name':'Fading measured trails, counters and labels',
         'Enabled':True,'Value':True,'Namespaces':{},'Topic':{'Value':'/fleet/markers','Depth':5,
         'Reliability Policy':'Reliable','Durability Policy':'Volatile','History Policy':'Keep Last'}})
     if config['environment']=='obstacles':
@@ -47,16 +43,20 @@ def configure_views(out, config, console, scale):
             'Enabled':True,'Value':True,'Namespaces':{},'Topic':{'Value':'/obstacles/markers',
             'Depth':5,'Reliability Policy':'Reliable','Durability Policy':'Transient Local','History Policy':'Keep Last'}})
     base['Visualization Manager']['Displays']=displays
-    overview=out/'fleet_overview.rviz';overview.write_text(yaml.safe_dump(base,sort_keys=False))
-    follow=copy.deepcopy(base)
-    follow['Visualization Manager']['Views']['Current'].update({'Target Frame':config['vehicles'][0]['name']+'/base_link','X':0.,'Y':0.,'Scale':scale,'Angle':0.})
-    path=out/'fleet_follow.rviz';path.write_text(yaml.safe_dump(follow,sort_keys=False))
-    return configure_capture_views(overview,path,console=console,follow_scale=scale)
+    base['Visualization Manager']['Global Options']['Background Color']='255; 255; 255'
+    base['Visualization Manager']['Views']['Current'].update({'Target Frame':'fleet/view',
+        'X':0.,'Y':0.,'Scale':scale,'Angle':angle})
+    x,y,w,h=RVIZ_RECT if console else (0,0,1920,1080)
+    base['Window Geometry'].update({'X':x,'Y':y,'Width':w,'Height':h,
+        'Hide Left Dock':True,'Hide Right Dock':True})
+    # RViz may reopen a configured Displays panel despite hidden-dock flags.
+    base['Panels']=[]
+    path=out/'fleet_overview.rviz';path.write_text(yaml.safe_dump(base,sort_keys=False))
+    return path
 
 
-def launch_text(out, config, map_yaml, overview, follow, descriptions):
+def launch_text(out, config, map_yaml, overview, descriptions):
     nodes=[f"Node(package='rviz2',executable='rviz2',name='rviz_fleet_overview',parameters=[{{'use_sim_time':True}}],arguments=['-d',{str(overview)!r}],output='screen')",
-        f"Node(package='rviz2',executable='rviz2',name='rviz_fleet_follow',parameters=[{{'use_sim_time':True}}],arguments=['-d',{str(follow)!r}],output='screen')",
         f"Node(package='nav2_map_server',executable='map_server',name='map_server',parameters=[{{'yaml_filename':{str(map_yaml)!r},'topic':'map','frame_id':'map','use_sim_time':True}}],output='screen')",
         "Node(package='nav2_lifecycle_manager',executable='lifecycle_manager',name='lifecycle_manager_localization',parameters=[{'use_sim_time':True,'autostart':True,'node_names':['map_server']}],output='screen')"]
     for name,description in descriptions.items():
@@ -73,9 +73,12 @@ def main():
     p.add_argument('--display',default=':210');p.add_argument('--domain',type=int,default=210)
     p.add_argument('--timeout-wall',type=positive,default=3600.);p.add_argument('--record-video',action='store_true')
     p.add_argument('--console-layout',action=argparse.BooleanOptionalAction,default=True)
-    p.add_argument('--follow-scale',type=positive,default=35.)
+    p.add_argument('--follow-scale',type=positive,default=14.,help='Top-down pixels per metre; smaller values show more track.')
+    p.add_argument('--view-angle',type=float,default=.35,help='Fixed top-down rotation in radians.')
+    p.add_argument('--trail-seconds',type=positive,default=12.,help='Fade and remove measured trail after simulation seconds.')
     p.add_argument('--scan-stride',type=positive_stride,default=1)
     a=p.parse_args()
+    if not math.isfinite(a.view_angle):p.error('--view-angle must be finite')
     if a.target_laps is not None and a.target_laps<1:p.error('--target-laps must be positive')
     if not a.display.startswith(':') or not a.display[1:].isdigit() or a.display in (':0',':1'):p.error('Use a private numbered display')
     if not 0<=a.domain<=232:p.error('ROS domain outside 0..232')
@@ -109,8 +112,8 @@ def main():
         text=text.replace('0.3 0.57 1. 1.',' '.join(map(str,c['color']))+' 1.')
         source=out/(c['name']+'.xacro');source.write_text(text)
         descriptions[c['name']]=subprocess.check_output(['xacro',str(source)],text=True)
-    overview,follow=configure_views(out,cfg,a.console_layout,a.follow_scale)
-    launch=out/'fleet_infrastructure.launch.py';launch.write_text(launch_text(out,cfg,map_yaml,overview,follow,descriptions))
+    overview=configure_views(out,cfg,a.console_layout,a.follow_scale,a.view_angle)
+    launch=out/'fleet_infrastructure.launch.py';launch.write_text(launch_text(out,cfg,map_yaml,overview,descriptions))
     env=os.environ.copy();env.update(ROS_DOMAIN_ID=str(a.domain),ROS_LOCALHOST_ONLY='1',ROS_LOG_DIR=str(out/'ros_logs'),
         DISPLAY=a.display,LIBGL_ALWAYS_SOFTWARE='1',QT_QPA_PLATFORM='xcb',PYTHONUNBUFFERED='1')
     env.setdefault('RMW_IMPLEMENTATION','rmw_fastrtps_cpp')
@@ -122,6 +125,7 @@ def main():
         'map_image':str(image),'map_image_sha256':digest(image),'physics_overrides':{},'native_modules':modules,
         'source_sha256':{f.name:digest(f) for f in HERE.glob('*fleet*.py')},
         'display':a.display,'domain':a.domain,'scan_stride':a.scan_stride,'follow_scale':a.follow_scale,
+        'view_angle':a.view_angle,'trail_seconds':a.trail_seconds,'camera':'smoothed measured fleet centroid; fixed top-down angle',
         'video_source':'actual RViz X11 framebuffer','video_requested':a.record_video,
         'timing_note':'Simulation /clock lap times; lockstep video preserves actual wall capture duration.'}
     def save():(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -133,19 +137,17 @@ def main():
             if time.monotonic()>deadline:raise TimeoutError('Xvfb startup')
             run.pause(.1)
         monitor=run.start('monitor',[sys.executable,str(HERE/'fleet_monitor.py'),'--config',str(config),
-            '--environment',a.environment,'--out',str(out/'run'),'--timeout',str(a.timeout_wall),'--scan-stride',str(a.scan_stride)])
+            '--environment',a.environment,'--out',str(out/'run'),'--timeout',str(a.timeout_wall),'--scan-stride',str(a.scan_stride),'--trail-seconds',str(a.trail_seconds)])
         run.pause(1.)
         run.start('infrastructure',['ros2','launch',str(launch)])
         run.start('bridge',[sys.executable,str(HERE/'fleet_bridge.py'),'--config',str(config),'--map-stem',str(stem),'--mode',a.mode])
         if a.environment=='obstacles':
             run.start('obstacle_labels',[sys.executable,str(HERE/'obstacle_markers.py'),str(HERE/'static_obstacles.yaml')])
         run.pause(8.)
-        hint=shlex.join(['./start_ros2.sh','exec','python3','scenarios/run_fleet.py',*sys.argv[1:]])
         if a.console_layout:
-            start_console(run,out,PROJECT,hint,mode=a.mode,log_names=('monitor.log','controllers.log','audit_result.log'))
+            start_car_consoles(run,out,cfg,a.mode)
             run.pause(1.)
-        arrange_capture_windows(a.display,console=a.console_layout);close_capture_docks(a.display)
-        manifest['capture_layout']=arrange_capture_windows(a.display,console=a.console_layout)
+        manifest['capture_layout']=arrange_fleet_windows(a.display,[c['name'] for c in cfg['vehicles']],console=a.console_layout)
         run.pause(1.)
         subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','x11grab','-video_size','1920x1080','-i',a.display+'.0','-frames:v','1',str(out/'preflight.png')],env=env,check=True,timeout=20)
         if a.record_video:
