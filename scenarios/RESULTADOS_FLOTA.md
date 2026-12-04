@@ -49,3 +49,7 @@ La actualización de la presentación se comprobó con **una vuelta completa por
 Las **33 pruebas automatizadas** y las **45 comprobaciones del entorno** pasan. Para comprobar también la detección positiva, el nuevo observador releyó las 250.511 odometrías recibidas de la tanda anterior de **dos coches**, del 26 de noviembre: recuperó sus cuatro adelantamientos en 19,53; 395,67; 772,41 y 1149,39 s. El [informe de reproducción](evidence/fleet_view_20261203/previous_two_car_replay.json) identifica la fuente y el hash del observador. Es una comprobación con evidencia anterior, no cuatro adelantamientos nuevos de la flota.
 
 Consulta la [guía de la vista y los criterios del adelantamiento](FLOTA.md#cómo-se-mide-un-adelantamiento). Las estelas solo conservan los últimos 12 segundos simulados en pantalla; los datos originales permanecen en el rosbag.
+
+Consolas de la prueba en pista libre: [car1](evidence/fleet_view_20261203/free/car1.txt), [car2](evidence/fleet_view_20261203/free/car2.txt), [car3](evidence/fleet_view_20261203/free/car3.txt), [car4](evidence/fleet_view_20261203/free/car4.txt).
+
+Consolas de la prueba con obstáculos: [car1](evidence/fleet_view_20261203/obstacles/car1.txt), [car2](evidence/fleet_view_20261203/obstacles/car2.txt), [car3](evidence/fleet_view_20261203/obstacles/car3.txt), [car4](evidence/fleet_view_20261203/obstacles/car4.txt).

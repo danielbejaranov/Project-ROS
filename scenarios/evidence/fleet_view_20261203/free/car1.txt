@@ -1,0 +1,280 @@
+CAR1 | free | sensores y odometria propios
+Confirmacion: detras <-1m, delante >1m durante 0.5s.
+Misma direccion, distancia <10m, lateral <3.5m.
+Sin adelantamiento confirmado, el contador es cero.
+FASE t=0.00s frente a CAR2: DETRAS
+  long=-5.00 lat=-0.00 m
+FASE t=0.00s frente a CAR3: SIN_INTERACCION
+  long=-10.00 lat=-0.00 m
+FASE t=0.00s frente a CAR4: SIN_INTERACCION
+  long=-15.00 lat=-0.00 m
+FASE t=0.05s frente a CAR3: DETRAS
+  long=-10.00 lat=-0.01 m
+FASE t=0.77s frente a CAR3: SIN_INTERACCION
+  long=-9.91 lat=-1.36 m
+
+CAR1 t=5.20s | vuelta 0/1
+pos=(-0.46, -2.00) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.10 lat=-0.75 m
+  distancia=5.15m dv=-0.00m/s
+
+CAR1 t=10.25s | vuelta 0/1
+pos=(-1.24, -19.65) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.11 lat=-0.81 m
+  distancia=5.18m dv=+0.00m/s
+FASE t=14.17s frente a CAR2: SIN_INTERACCION
+  long=-4.27 lat=+2.20 m
+
+CAR1 t=15.50s | vuelta 0/1
+pos=(1.80, -37.13) m
+v medida=2.604 | orden=2.332 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Sin otro coche proximo en igual direccion.
+FASE t=15.78s frente a CAR2: DETRAS
+  long=-4.07 lat=+0.37 m
+FASE t=15.79s frente a CAR3: DETRAS
+  long=-9.48 lat=+1.10 m
+FASE t=16.08s frente a CAR3: SIN_INTERACCION
+  long=-9.97 lat=+0.85 m
+
+CAR1 t=20.53s | vuelta 0/1
+pos=(16.79, -30.98) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.90 lat=-0.81 m
+  distancia=4.97m dv=-0.00m/s
+
+CAR1 t=25.67s | vuelta 0/1
+pos=(32.55, -22.22) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.90 lat=-0.83 m
+  distancia=4.97m dv=+0.00m/s
+
+CAR1 t=30.70s | vuelta 0/1
+pos=(47.93, -13.65) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.67 lat=-1.24 m
+  distancia=4.83m dv=+0.05m/s
+FASE t=32.94s frente a CAR2: SIN_INTERACCION
+  long=-4.06 lat=+2.00 m
+FASE t=34.40s frente a CAR2: DETRAS
+  long=-4.15 lat=+1.09 m
+
+CAR1 t=35.90s | vuelta 0/1
+pos=(55.16, -1.33) m
+v medida=3.499 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.52 lat=+0.30 m
+  distancia=4.53m dv=+0.00m/s
+
+CAR1 t=41.05s | vuelta 0/1
+pos=(38.90, 3.64) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.73 lat=+0.85 m
+  distancia=4.81m dv=+0.00m/s
+FASE t=41.09s frente a CAR3: DETRAS
+  long=-9.61 lat=+2.53 m
+FASE t=41.34s frente a CAR3: SIN_INTERACCION
+  long=-9.87 lat=+1.62 m
+
+CAR1 t=46.15s | vuelta 0/1
+pos=(28.53, -9.89) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.05 lat=-1.17 m
+  distancia=5.19m dv=-0.00m/s
+FASE t=48.31s frente a CAR2: SIN_INTERACCION
+  long=-4.54 lat=-2.31 m
+FASE t=49.94s frente a CAR3: DETRAS
+  long=-9.92 lat=-0.94 m
+FASE t=49.95s frente a CAR2: DETRAS
+  long=-4.30 lat=-0.38 m
+FASE t=49.96s frente a CAR3: SIN_INTERACCION
+  long=-9.96 lat=-0.94 m
+
+CAR1 t=51.28s | vuelta 0/1
+pos=(15.82, -7.92) m
+v medida=3.492 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.10 lat=+0.43 m
+  distancia=5.12m dv=-0.01m/s
+
+CAR1 t=56.33s | vuelta 0/1
+pos=(16.11, 9.74) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.13 lat=+0.76 m
+  distancia=5.19m dv=-0.00m/s
+
+CAR1 t=61.38s | vuelta 0/1
+pos=(16.90, 27.40) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.17 lat=+0.63 m
+  distancia=5.21m dv=+0.00m/s
+FASE t=65.08s frente a CAR2: SIN_INTERACCION
+  long=-4.25 lat=-2.25 m
+
+CAR1 t=66.58s | vuelta 0/1
+pos=(20.18, 44.72) m
+v medida=1.715 | orden=1.545 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Sin otro coche proximo en igual direccion.
+FASE t=67.14s frente a CAR2: DETRAS
+  long=-4.26 lat=-1.18 m
+
+CAR1 t=71.69s | vuelta 0/1
+pos=(24.90, 30.66) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.93 lat=+0.64 m
+  distancia=4.97m dv=+0.00m/s
+FASE t=75.59s frente a CAR2: SIN_INTERACCION
+  long=-4.19 lat=+2.26 m
+
+CAR1 t=76.69s | vuelta 0/1
+pos=(22.55, 13.60) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Sin otro coche proximo en igual direccion.
+FASE t=77.92s frente a CAR2: DETRAS
+  long=-4.04 lat=+0.37 m
+FASE t=77.97s frente a CAR3: DETRAS
+  long=-9.83 lat=+1.48 m
+FASE t=78.01s frente a CAR3: SIN_INTERACCION
+  long=-9.90 lat=+1.44 m
+
+CAR1 t=81.73s | vuelta 0/1
+pos=(32.93, 21.22) m
+v medida=3.479 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-4.75 lat=-0.93 m
+  distancia=4.84m dv=-0.02m/s
+
+CAR1 t=86.74s | vuelta 0/1
+pos=(48.02, 27.43) m
+v medida=2.729 | orden=3.190 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.09 lat=-0.18 m
+  distancia=5.09m dv=-0.77m/s
+
+CAR1 t=91.78s | vuelta 0/1
+pos=(59.38, 40.39) m
+v medida=3.395 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.18 lat=+1.32 m
+  distancia=5.35m dv=-0.11m/s
+FASE t=92.43s frente a CAR2: SIN_INTERACCION
+  long=-4.61 lat=+2.35 m
+FASE t=94.80s frente a CAR2: DETRAS
+  long=-4.54 lat=+0.36 m
+
+CAR1 t=96.92s | vuelta 0/1
+pos=(57.71, 50.50) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.39 lat=-0.61 m
+  distancia=5.42m dv=-0.00m/s
+
+CAR1 t=102.10s | vuelta 0/1
+pos=(39.95, 54.16) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.39 lat=-0.78 m
+  distancia=5.44m dv=+0.00m/s
+
+CAR1 t=107.24s | vuelta 0/1
+pos=(22.29, 57.55) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.18 lat=+0.98 m
+  distancia=5.27m dv=+0.25m/s
+FASE t=109.58s frente a CAR2: SIN_INTERACCION
+  long=-4.51 lat=-2.39 m
+FASE t=110.19s frente a CAR2: DETRAS
+  long=-4.32 lat=-1.71 m
+FASE t=111.57s frente a CAR2: SIN_INTERACCION
+  long=-4.52 lat=+2.50 m
+
+CAR1 t=112.43s | vuelta 0/1
+pos=(5.93, 58.48) m
+v medida=3.497 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Sin otro coche proximo en igual direccion.
+FASE t=113.56s frente a CAR2: DETRAS
+  long=-4.42 lat=+0.25 m
+
+CAR1 t=117.55s | vuelta 0/1
+pos=(1.69, 45.92) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.33 lat=-0.77 m
+  distancia=5.38m dv=-0.00m/s
+
+CAR1 t=122.70s | vuelta 0/1
+pos=(0.83, 27.92) m
+v medida=3.500 | orden=3.500 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.19 lat=-1.10 m
+  distancia=5.31m dv=+0.01m/s
+
+CAR1 t=127.73s | vuelta 1/1
+pos=(0.95, 14.34) m
+v medida=0.000 | orden=0.000 m/s
+Adelanta: 0 | Adelantado: 0
+Colision: NO
+Frente a CAR2: DETRAS
+  long=-5.42 lat=+0.59 m
+  distancia=5.45m dv=-0.00m/s
+FIN: completed | {"made": 0, "received": 0}
